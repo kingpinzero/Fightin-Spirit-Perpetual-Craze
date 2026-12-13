@@ -96,6 +96,10 @@ make recomp                                             # or: make recomp-window
 - Scans and information: [Hall of Light](https://amiga.abime.net/games/view/fightin-spirit).
 - The CRT filter and the menu structure come from our [Pray for Death: Dead Again](https://github.com/kingpinzero/DEADAGAIN).
 
+## Thanks
+
+A huge thank you to the testers **Tony Falconeri** and **Luca Panaccione**.
+
 ## Licenses
 
 The code of this project is released under the MIT license (see `LICENSE`).
