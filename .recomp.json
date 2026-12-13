@@ -1,0 +1,29 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Fightin' Spirit",
+  "system": "Amiga",
+  "type": "recomp",
+  "original": {
+    "region": "Europe",
+    "revision": "CD32"
+  },
+  "project": "Fightin' Spirit - Perpetual Craze Edition",
+  "status": "released",
+  "targets": [
+    "Windows",
+    "Linux"
+  ],
+  "approach": "Static recompilation of the CD32 68020 code to C, verified in lockstep against an interpreter; reimplemented AmigaOS and AGA/CD32 hardware on SDL2/OpenGL",
+  "maintainers": [
+    {
+      "name": "kingpinzero",
+      "link": "https://github.com/kingpinzero"
+    }
+  ],
+  "tags": [
+    "fighting",
+    "amiga-cd32",
+    "remaster"
+  ],
+  "notes": "Remaster with themed F1 menu, CRT filters, move panels, one-button specials, experimental widescreen, save states and a Perpetual Craze title tribute."
+}

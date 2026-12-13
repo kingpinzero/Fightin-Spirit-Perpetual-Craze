@@ -1,0 +1,119 @@
+FIGHTIN' SPIRIT CD32 - Perpetual Craze Edition, versione 1.0
+=============================================================
+Remaster nativo per Windows e Linux del picchiaduro Light Shock (1996).
+Il programma non contiene dati ne' codice del gioco: tutto viene letto dalla
+TUA immagine CD (.cue + .bin).
+
+FUNZIONI
+- Gioco completo con musica CD, pad CD32 a 7 tasti (PLY CONTROL = CD32 nelle
+  opzioni del gioco), tastiera e joypad.
+- Menu F1 con filtri video (scanline, CRT), opzioni audio, comandi, trucchi,
+  scheda EXTRA, salvataggi istantanei (4 slot), lingua del gioco.
+- Pannelli ai lati con le mosse speciali dei due lottatori (finestra 16:9).
+- Mosse speciali con un tasto (grilletti, dorsali, Q W E R / 7 8 9 0).
+- Widescreen sperimentale negli incontri, ritaglio del bordo nero.
+- Logo del titolo originale o "Perpetual Craze" (il nome provvisorio del gioco).
+- Salto di loghi, introduzione, caricamenti e attese sulla musica.
+- Riquadro della pausa (il gioco originale si ferma senza mostrare nulla:
+  un tasto riprende, il Blu abbandona l'incontro).
+- Trucchi: Super Fightin' Spirit (Jenshi e Shiro), SD Power, JUDGE.
+
+INSTALLAZIONE
+1. Estrai lo zip e avvia FightinSpirit-Setup.exe.
+2. Scegli il file .cue della tua immagine BIN/CUE di Fightin' Spirit CD32
+   (o trascinalo sulla finestra), la cartella dove installarlo, la lingua del
+   gioco e se vuoi il collegamento sul desktop.
+3. Installa, poi Gioca. Il setup copia il programma e prende dal tuo CD i
+   file del gioco e le tracce audio (circa 560 MB): ne' il setup ne' il
+   programma contengono dati del gioco. Dopo l'installazione l'immagine CD
+   non serve piu'.
+   In alternativa, FightinSpirit.exe da solo chiede il .cue al primo avvio e
+   installa i dati accanto a se'.
+   Per disinstallare basta cancellare la cartella.
+
+COMANDI (joypad CD32)
+                 Giocatore 1          Giocatore 2
+  Direzioni      frecce               I J K L
+  Rosso          Z                    1
+  Blu            X                    2
+  Giallo         C                    3
+  Verde          V                    4
+  L / R          A / S                5 / 6
+  Play (start)   Invio o Spazio       Backspace
+
+  Joypad XInput/SDL: A=rosso  B=blu  X=giallo  Y=verde  LB/RB=L/R  Start=Play,
+  croce direzionale o levetta sinistra. Nel menu F1 > Comandi scegli quale
+  giocatore comanda ciascun pad. Nelle opzioni del gioco imposta
+  "PLY1/PLY2 CONTROL" su CD32 per avere tutti i tasti.
+
+LINUX (64 bit)
+  Estrai FightinSpirit_CD32_Linux.tar.gz e avvia ./FightinSpirit-Setup.
+  Servono SDL2 (pacchetto libsdl2-2.0-0) e zenity per le finestre di scelta
+  dei file; compilato su Ubuntu 24.04 (glibc 2.39 o successiva). Il setup crea
+  il collegamento nel menu delle applicazioni e sul desktop.
+
+COPERTINA, DISCO E MANUALE (scheda EXTRA del menu F1)
+  Nel setup (punto 4) puoi indicare la copertina fronte e retro, la scansione
+  del disco e il manuale. Le scansioni della versione CD32 sono su Hall of
+  Light, https://amiga.abime.net/games/view/fightin-spirit (sezione Scans:
+  clic destro sull'immagine, "Salva immagine con nome"); il manuale e' il PDF
+  multilingua della sezione Manuals (versione AGA, uguale per il CD32).
+  Si possono anche aggiungere dopo, nella cartella FightinSpirit_data\extra
+  (PNG, JPG o PDF; l'ordine segue il nome del file).
+
+MENU F1 (impostazioni)
+  F1 o Esc, oppure sul pad Back+Start o click della levetta destra.
+  Tab / LB RB: scheda   Su/Giu: scegli   Sx/Dx: cambia   Invio / A: conferma
+  Il gioco e' in pausa mentre il menu e' aperto. Le impostazioni restano in
+  fs.ini accanto al programma.
+  - Video: finestra/schermo intero, proporzioni, vsync, filtri Nitido/Morbido/
+    Scanline/CRT con curvatura, maschera fosfori, bagliore, vignettatura
+  - Remaster: immagine classica, salta loghi e introduzione, un tasto salta le
+    attese sulla musica CD (per esempio la schermata VS), caricamenti veloci
+    (lo schermo blu prima dell'incontro dura un attimo invece di ~9 secondi)
+  - Audio: volume musica ed effetti, separazione stereo di Paula, filtro audio
+    Amiga (automatico, come il CD32)
+  - Comandi: assegnazione dei pad ai giocatori
+  - Trucchi: Super Fightin' Spirit, Super Deformed Power, JUDGE
+  - Sistema: salvataggi istantanei (4 slot), lingua del gioco, riavvio, uscita
+
+TASTI RAPIDI
+  F1 / Esc         menu delle impostazioni
+  F2               immagine classica / rimasterizzata
+  F5 / F9          salva / carica lo stato (slot scelto nel menu)
+  F11 o Alt+Invio  schermo intero
+  F12              screenshot (cartella FightinSpirit_data\screenshot)
+  P o Pausa        pausa
+
+FILE
+  FightinSpirit_data\log.txt     registro (utile se qualcosa non va)
+  FightinSpirit_data\saves\      salvataggi CD32 e salvataggi istantanei (stato1..4.fss)
+  fs.ini                         impostazioni del menu F1
+
+COME FUNZIONA
+Il codice 68020 del gioco e' stato tradotto in C e compilato in modo nativo
+(ricompilazione statica). Il chipset AGA, Paula, le CIA, il joypad CD32 e le
+parti di AmigaOS usate dal gioco sono emulati dal runtime. Il codice non
+ancora tradotto (molto raro) passa da un interprete 68020 (Musashi).
+
+TRUCCHI ORIGINALI (si scrivono come nome nella classifica)
+  "VIDEO GIRL"  Super Fightin' Spirit (due personaggi in piu')
+  "SD POWER"    Super Deformed Power
+  "JUDGE"       (presente nella tabella dei codici del gioco)
+  "CHEATER "    (con lo spazio finale) sequenza finale
+  Oppure: nelle opzioni evidenzia EXIT e tieni premuto destra finche' lo
+  schermo lampeggia (modalita' Super). La modalita' Super evita anche il
+  blocco noto della versione CD32.
+
+LIMITI NOTI
+- Serve un'immagine in formato .cue con un file .bin per traccia
+  (come i dump Redump). Le immagini a file .bin unico non sono supportate.
+- Proof of concept: alcuni percorsi (finali, modalita' poco provate) potrebbero
+  avere difetti grafici o sonori.
+
+CREDITI
+  Fightin' Spirit (c) 1996 Light Shock Software / neo Software.
+  SDL2 - Simple DirectMedia Layer (licenza zlib), https://libsdl.org
+  Font Anton e Barlow Semi Condensed (SIL Open Font License, file OFL-*.txt)
+  Filtri e struttura del menu dal remaster Pray for Death: Dead Again
+  Musashi 68000 emulator (c) Karl Stenerud, usato come interprete di riserva.

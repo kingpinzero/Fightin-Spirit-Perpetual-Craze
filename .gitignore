@@ -1,0 +1,19 @@
+# game-derived files never go in the repository
+gen/
+work/
+extra/
+*.bin
+*.cue
+*.iso
+FightinSpirit_data/
+# build output
+wbuild/
+*.o
+FightinSpirit
+FightinSpirit-recomp
+FightinSpirit-Setup
+fs_interp
+fs_recomp
+*.exe
+fs.ini
+__pycache__/
