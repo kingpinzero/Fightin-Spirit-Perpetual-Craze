@@ -117,3 +117,4 @@ CREDITI
   Font Anton e Barlow Semi Condensed (SIL Open Font License, file OFL-*.txt)
   Filtri e struttura del menu dal remaster Pray for Death: Dead Again
   Musashi 68000 emulator (c) Karl Stenerud, usato come interprete di riserva.
+  Test: un enorme grazie a Tony Falconeri e Luca Panaccione.
