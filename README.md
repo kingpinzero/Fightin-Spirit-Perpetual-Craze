@@ -26,6 +26,7 @@ The game code was **statically recompiled to C** (68020 → C, one function per 
 - **Cheats** from the menu: *Super Fightin' Spirit* (Jenshi Yamamoto and Shiro Asuka; it also avoids the freeze of the CD version), *Super Deformed Power*, *JUDGE*.
 - **EXTRA tab**: box front and back, disc and manual, which the setup can copy for you.
 - **A real installer**: point it at your CD image and play.
+- **English and Italian interface**, the game in English, Italian or German.
 
 | | |
 |:-:|:-:|
@@ -42,6 +43,12 @@ The game code was **statically recompiled to C** (68020 → C, one function per 
 3. Install, then Play. The setup copies the game files and the CD audio tracks from your image (about 560 MB); after that the image is no longer needed. To uninstall, delete the folder.
 
 Linux needs SDL2 (`libsdl2-2.0-0`) and zenity for the file dialogs. The release binaries are built on Ubuntu 24.04 (glibc 2.39).
+
+### Language
+
+The interface (setup, F1 menu, move panels, pause box) is in **English or Italian**, and the game itself in **English, Italian or German**: two separate settings.
+- The setup starts in your system language; the button at its top right switches it, and the game language follows it unless you change it.
+- In the game: **F1 → System → Interface language** (applied at once) and **Game language** (on the next start).
 
 ### Controls
 

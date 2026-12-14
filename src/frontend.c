@@ -2,6 +2,7 @@
 // salvataggi istantanei, installazione dall'immagine CD dell'utente
 #include "machine.h"
 #include "settings.h"
+const char *tr(const char *s); extern int ui_lang;
 #include <SDL.h>
 #include <stdlib.h>
 #include <string.h>
@@ -58,7 +59,7 @@ static int want_quit;
 static SDL_Window *iwin; static SDL_Renderer *iren;
 static void progress(const char *msg, double p) {
     static char last[256];
-    if (msg && strcmp(msg, last)) { snprintf(last, sizeof last, "%s", msg); char t[300]; snprintf(t, sizeof t, "Fightin' Spirit - installazione: %s", msg); SDL_SetWindowTitle(iwin, t); }
+    if (msg && strcmp(msg, last)) { snprintf(last, sizeof last, "%s", msg); char t[300]; snprintf(t, sizeof t, tr("Fightin' Spirit - installazione: %s"), msg); SDL_SetWindowTitle(iwin, t); }
     SDL_Event e; while (SDL_PollEvent(&e)) if (e.type == SDL_QUIT) exit(0);
     int w, h; SDL_GetRendererOutputSize(iren, &w, &h);
     SDL_SetRenderDrawColor(iren, 10, 14, 34, 255); SDL_RenderClear(iren);
@@ -76,7 +77,7 @@ static int choose_cue(char *out, int n) {
     ofn.lStructSize = sizeof ofn;
     ofn.lpstrFilter = "Immagine CD (*.cue)\0*.cue\0Tutti i file\0*.*\0";
     ofn.lpstrFile = out; ofn.nMaxFile = n;
-    ofn.lpstrTitle = "Scegli il file .cue di Fightin' Spirit (CD32)";
+    ofn.lpstrTitle = tr("Scegli il file .cue di Fightin' Spirit (CD32)");
     ofn.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
     return GetOpenFileNameA(&ofn);
 #else
@@ -103,21 +104,20 @@ static int installed(void) {
     FILE *f = fopen(p, "r"); if (f) { fclose(f); return 1; } return 0;
 }
 static int run_install(const char *cuearg) {
-    iwin = SDL_CreateWindow("Fightin' Spirit CD32 - installazione", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 720, 240, 0);
+    iwin = SDL_CreateWindow(tr("Fightin' Spirit CD32 - installazione"), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 720, 240, 0);
     iren = SDL_CreateRenderer(iwin, -1, 0);
     char cue[1024] = "";
     if (cuearg) snprintf(cue, sizeof cue, "%s", cuearg);
     else {
         SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Fightin' Spirit CD32",
-            "Prima esecuzione: scegli il file .cue della tua immagine CD di Fightin' Spirit (CD32).\n"
-            "I file del gioco vengono copiati nella cartella FightinSpirit_data accanto al programma.", iwin);
+            tr("Prima esecuzione: scegli il file .cue della tua immagine CD di Fightin' Spirit (CD32).\nI file del gioco vengono copiati nella cartella FightinSpirit_data accanto al programma."), iwin);
         if (!choose_cue(cue, sizeof cue)) {
-            SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Fightin' Spirit CD32", "Serve l'immagine CD (.cue) per installare il gioco.\nPuoi anche trascinare il .cue sull'eseguibile.", iwin);
+            SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Fightin' Spirit CD32", tr("Serve l'immagine CD (.cue) per installare il gioco.\nPuoi anche trascinare il .cue sull'eseguibile."), iwin);
             return 0;
         }
     }
     const char *err = install_from_cue(cue, datadir, progress);
-    if (err) { SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Fightin' Spirit CD32 - installazione", err, iwin); return 0; }
+    if (err) { SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, tr("Fightin' Spirit CD32 - installazione"), err, iwin); return 0; }
     make_shortcut();
     SDL_DestroyRenderer(iren); SDL_DestroyWindow(iwin); iren = NULL; iwin = NULL;
     return 1;
@@ -338,19 +338,19 @@ const char *fe_slot_info(int slot) {
     char p[1200]; state_path(p, sizeof p, slot);
     struct stat st; if (stat(p, &st)) return NULL;
     struct tm *tm = localtime(&st.st_mtime);
-    strftime(slot_info_buf[slot - 1], sizeof slot_info_buf[0], "salvato il %d/%m alle %H:%M", tm);
+    strftime(slot_info_buf[slot - 1], sizeof slot_info_buf[0], tr("salvato il %d/%m alle %H:%M"), tm);
     return slot_info_buf[slot - 1];
 }
 void fe_save_state(int slot) {
     char p[1200], m[200]; state_path(p, sizeof p, slot);
-    if (machine_state_file(p, 1)) snprintf(m, sizeof m, "Stato salvato nello slot %d", slot);
-    else snprintf(m, sizeof m, "Non riesco a scrivere lo slot %d", slot);
+    if (machine_state_file(p, 1)) snprintf(m, sizeof m, tr("Stato salvato nello slot %d"), slot);
+    else snprintf(m, sizeof m, tr("Non riesco a scrivere lo slot %d"), slot);
     menu_message(m);
 }
 void fe_load_state(int slot) {
     char p[1200], m[200]; state_path(p, sizeof p, slot);
-    if (machine_state_file(p, 0)) { snprintf(m, sizeof m, "Stato dello slot %d caricato", slot); if (menu_open) menu_toggle(); }
-    else snprintf(m, sizeof m, "Lo slot %d e' vuoto", slot);
+    if (machine_state_file(p, 0)) { snprintf(m, sizeof m, tr("Stato dello slot %d caricato"), slot); if (menu_open) menu_toggle(); }
+    else snprintf(m, sizeof m, tr("Lo slot %d e' vuoto"), slot);
     menu_message(m);
 }
 static char boot_state[1200];
@@ -360,6 +360,7 @@ void fe_quit(void) { want_quit = 1; }
 // ---------------------------------------------------------------- impostazioni -> runtime
 static int cur_fullscreen = -1, cur_vsync = -1;
 void plat_settings_changed(void) {
+    ui_lang = cfg.ui_lang; panels_invalidate();
     tribute_menu_logo();
     fx_gain = 1.6 * cfg.sound / 100.0; cd_gain = 0.6 * cfg.music / 100.0;
     stereo_sep = cfg.stereo / 100.0; led_filter_mode = cfg.ledfilter;
@@ -581,7 +582,7 @@ int main(int argc, char **argv) {
     MKDIR(datadir);
     char logp[1200]; snprintf(logp, sizeof logp, "%s/log.txt", datadir);
     if (!getenv("FS_STDERR")) freopen(logp, "w", stderr);
-    settings_load();
+    settings_load(); ui_lang = cfg.ui_lang;
     verbose = getenv("VERBOSE") ? atoi(getenv("VERBOSE")) : 0;
 
     // installazione alla prima esecuzione (o con un .cue passato / trascinato)
@@ -593,12 +594,12 @@ int main(int argc, char **argv) {
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3); SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
     SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
-    win = SDL_CreateWindow("Fightin' Spirit CD32 [F1 impostazioni]", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1600, 900,
+    win = SDL_CreateWindow(tr("Fightin' Spirit CD32 [F1 impostazioni]"), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1600, 900,
                            SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI | SDL_WINDOW_OPENGL);
     use_gl = win && !getenv("FS_NOGL") && gl_init(win);
     if (!use_gl) {
         if (win) SDL_DestroyWindow(win);
-        win = SDL_CreateWindow("Fightin' Spirit CD32 [F1 impostazioni]", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1600, 900, SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI);
+        win = SDL_CreateWindow(tr("Fightin' Spirit CD32 [F1 impostazioni]"), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1600, 900, SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI);
         fb_ren = SDL_CreateRenderer(win, -1, SDL_RENDERER_ACCELERATED); if (!fb_ren) fb_ren = SDL_CreateRenderer(win, -1, 0);
         SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "1");
         fb_tex = SDL_CreateTexture(fb_ren, SDL_PIXELFORMAT_RGB888, SDL_TEXTUREACCESS_STREAMING, 640, 288);
@@ -640,9 +641,9 @@ int main(int argc, char **argv) {
                 if (sc == SDL_SCANCODE_RETURN && alt) { cfg.fullscreen = !cfg.fullscreen; plat_settings_changed(); continue; }
                 if (menu_open) { menu_key(sc, shift); continue; }
                 if (sc == SDL_SCANCODE_F1 || sc == SDL_SCANCODE_ESCAPE) menu_toggle();
-                else if (sc == SDL_SCANCODE_F2) { cfg.classic = !cfg.classic; settings_save(); SDL_SetWindowTitle(win, cfg.classic ? "Fightin' Spirit CD32 - immagine classica (F2)" : "Fightin' Spirit CD32 - immagine rimasterizzata (F2)"); }
-                else if (sc == SDL_SCANCODE_F5) { fe_save_state(cfg.slot); char t[120]; snprintf(t, sizeof t, "Fightin' Spirit CD32 - stato salvato nello slot %d (F9 per ricaricarlo)", cfg.slot); SDL_SetWindowTitle(win, t); }
-                else if (sc == SDL_SCANCODE_F9) { fe_load_state(cfg.slot); char t[120]; snprintf(t, sizeof t, "Fightin' Spirit CD32 - slot %d caricato", cfg.slot); SDL_SetWindowTitle(win, t); }
+                else if (sc == SDL_SCANCODE_F2) { cfg.classic = !cfg.classic; settings_save(); SDL_SetWindowTitle(win, tr(cfg.classic ? "Fightin' Spirit CD32 - immagine classica (F2)" : "Fightin' Spirit CD32 - immagine rimasterizzata (F2)")); }
+                else if (sc == SDL_SCANCODE_F5) { fe_save_state(cfg.slot); char t[120]; snprintf(t, sizeof t, tr("Fightin' Spirit CD32 - stato salvato nello slot %d (F9 per ricaricarlo)"), cfg.slot); SDL_SetWindowTitle(win, t); }
+                else if (sc == SDL_SCANCODE_F9) { fe_load_state(cfg.slot); char t[120]; snprintf(t, sizeof t, tr("Fightin' Spirit CD32 - slot %d caricato"), cfg.slot); SDL_SetWindowTitle(win, t); }
                 else if (sc == SDL_SCANCODE_F11) { cfg.fullscreen = !cfg.fullscreen; plat_settings_changed(); settings_save(); }
                 else if (sc == SDL_SCANCODE_F12) screenshot();
                 else if (sc == SDL_SCANCODE_PAUSE || sc == SDL_SCANCODE_P) paused = !paused;

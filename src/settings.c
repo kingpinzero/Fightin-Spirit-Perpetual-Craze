@@ -28,7 +28,7 @@ static const struct { const char *key; int *val; int lo, hi; } keys[] = {
     { "music", &cfg.music, 0, 150 }, { "sound", &cfg.sound, 0, 150 }, { "stereo", &cfg.stereo, 0, 100 }, { "amiga_filter", &cfg.ledfilter, 0, 1 },
     { "pad1", &cfg.pad1, 0, 2 }, { "pad2", &cfg.pad2, 0, 2 },
     { "cheat_super", &cfg.ch_super, 0, 1 }, { "cheat_sd_power", &cfg.ch_sd, 0, 1 }, { "cheat_judge", &cfg.ch_judge, 0, 1 },
-    { "language", &cfg.lang, 0, 2 }, { "slot", &cfg.slot, 1, 4 },
+    { "language", &cfg.lang, 0, 2 }, { "ui_language", &cfg.ui_lang, 0, 1 }, { "slot", &cfg.slot, 1, 4 },
 };
 
 static void ini_path(char *out, size_t n)
@@ -40,6 +40,8 @@ static void ini_path(char *out, size_t n)
 
 void settings_load(void)
 {
+    extern int lang_default(void);
+    cfg.ui_lang = lang_default(); cfg.lang = cfg.ui_lang ? 0 : 1;   /* senza fs.ini: la lingua del sistema */
     char path[1024]; ini_path(path, sizeof path);
     FILE *f = fopen(path, "r");
     if (!f) return;
@@ -71,4 +73,4 @@ void settings_save(void)
 }
 
 void plat_settings_changed(void);
-void settings_apply(void) { plat_settings_changed(); }
+void settings_apply(void) { extern int ui_lang; ui_lang = cfg.ui_lang; plat_settings_changed(); }

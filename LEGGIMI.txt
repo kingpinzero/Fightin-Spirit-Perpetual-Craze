@@ -1,4 +1,4 @@
-FIGHTIN' SPIRIT CD32 - Perpetual Craze Edition, versione 1.0
+FIGHTIN' SPIRIT CD32 - Perpetual Craze Edition, versione 1.1
 =============================================================
 Remaster nativo per Windows e Linux del picchiaduro Light Shock (1996).
 Il programma non contiene dati ne' codice del gioco: tutto viene letto dalla
@@ -61,6 +61,14 @@ COPERTINA, DISCO E MANUALE (scheda EXTRA del menu F1)
   Si possono anche aggiungere dopo, nella cartella FightinSpirit_data\extra
   (PNG, JPG o PDF; l'ordine segue il nome del file).
 
+LINGUA
+  Il setup parte nella lingua di Windows (italiano o inglese); il pulsante in
+  alto a destra la cambia. Le lingue sono due e separate:
+  - lingua dell'interfaccia (setup, menu F1, pannelli, pausa): italiano o
+    inglese, in F1 > Sistema > Lingua dell'interfaccia, subito;
+  - lingua del gioco (testi del CD): inglese, italiano o tedesco, scelta nel
+    setup o in F1 > Sistema > Lingua del gioco, al prossimo avvio.
+
 MENU F1 (impostazioni)
   F1 o Esc, oppure sul pad Back+Start o click della levetta destra.
   Tab / LB RB: scheda   Su/Giu: scegli   Sx/Dx: cambia   Invio / A: conferma
@@ -75,7 +83,8 @@ MENU F1 (impostazioni)
     Amiga (automatico, come il CD32)
   - Comandi: assegnazione dei pad ai giocatori
   - Trucchi: Super Fightin' Spirit, Super Deformed Power, JUDGE
-  - Sistema: salvataggi istantanei (4 slot), lingua del gioco, riavvio, uscita
+  - Sistema: salvataggi istantanei (4 slot), lingua dell'interfaccia e del
+    gioco, riavvio, uscita
 
 TASTI RAPIDI
   F1 / Esc         menu delle impostazioni
@@ -91,10 +100,10 @@ FILE
   fs.ini                         impostazioni del menu F1
 
 COME FUNZIONA
-Il codice 68020 del gioco e' stato tradotto in C e compilato in modo nativo
-(ricompilazione statica). Il chipset AGA, Paula, le CIA, il joypad CD32 e le
-parti di AmigaOS usate dal gioco sono emulati dal runtime. Il codice non
-ancora tradotto (molto raro) passa da un interprete 68020 (Musashi).
+Il chipset AGA, Paula, le CIA, il joypad CD32 e le parti di AmigaOS usate dal
+gioco sono reimplementati dal programma. Il codice 68020 del gioco viene
+eseguito dall'interprete (Musashi) della release; la versione ricompilata
+staticamente in C si costruisce dal proprio CD (vedi README su GitHub).
 
 TRUCCHI ORIGINALI (si scrivono come nome nella classifica)
   "VIDEO GIRL"  Super Fightin' Spirit (due personaggi in piu')
@@ -108,8 +117,6 @@ TRUCCHI ORIGINALI (si scrivono come nome nella classifica)
 LIMITI NOTI
 - Serve un'immagine in formato .cue con un file .bin per traccia
   (come i dump Redump). Le immagini a file .bin unico non sono supportate.
-- Proof of concept: alcuni percorsi (finali, modalita' poco provate) potrebbero
-  avere difetti grafici o sonori.
 
 CREDITI
   Fightin' Spirit (c) 1996 Light Shock Software / neo Software.

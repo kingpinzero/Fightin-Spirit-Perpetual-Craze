@@ -14,6 +14,7 @@ typedef struct {
     int ledfilter;    /* filtro audio Amiga: 0 spento, 1 automatico (come il CD32) */
     int skip_intro;   /* salta loghi e introduzione fino al titolo */
     int skip_waits; int fast_load; int panels; int widescreen; int crop; int tribute; int mv_lt, mv_rt, mv_lb, mv_rb, mv_keys;   /* un tasto salta le attese sulla musica CD */
+    int ui_lang;      /* lingua dell'interfaccia: 0 italiano, 1 inglese */
     int lang;         /* lingua del gioco: 0 inglese, 1 italiano, 2 tedesco (al prossimo avvio) */
     int pad1, pad2;   /* giocatore del primo / secondo pad: 0 nessuno, 1, 2 */
     int ch_super, ch_sd, ch_judge;   /* trucchi del gioco */

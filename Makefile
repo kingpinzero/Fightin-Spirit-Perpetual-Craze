@@ -10,7 +10,7 @@ SDLCF    = `sdl2-config --cflags`
 SDLLIB   = `sdl2-config --libs`
 MUS      = Musashi/m68kcpu.o Musashi/m68kops.o Musashi/m68kdasm.o Musashi/softfloat.o
 CORE     = src/machine.o src/hle.o src/chipset.o src/profile.o
-FESRC    = src/frontend.c src/install.c src/settings.c src/menu.c src/gl.c src/fonts_data.c src/tribute_data.c src/setup_art.c
+FESRC    = src/frontend.c src/install.c src/settings.c src/menu.c src/gl.c src/fonts_data.c src/tribute_data.c src/setup_art.c src/lang.c
 GEN      = $(patsubst %.c,%.o,$(wildcard gen/*.c))
 
 all: FightinSpirit FightinSpirit-Setup
@@ -30,7 +30,7 @@ FightinSpirit: $(FESRC) src/machine_fe.o src/hle.o src/chipset.o src/recomp_stub
 	$(CC) -O2 -w -Isrc -IMusashi $(SDLCF) -DFRONTEND $(FESRC) src/machine_fe.o src/hle.o src/chipset.o src/recomp_stub.o $(MUS) $(SDLLIB) -lm -o $@
 FightinSpirit-recomp: $(FESRC) src/machine_fe.o src/hle.o src/chipset.o src/recomp.o $(GEN) $(MUS)
 	$(CC) -O2 -w -Isrc -IMusashi $(SDLCF) -DFRONTEND $(FESRC) src/machine_fe.o src/hle.o src/chipset.o src/recomp.o $(GEN) $(MUS) $(SDLLIB) -lm -o $@
-FightinSpirit-Setup: src/setup.c src/setup_art.c src/install.c src/fonts_data.c
+FightinSpirit-Setup: src/setup.c src/setup_art.c src/install.c src/fonts_data.c src/lang.c
 	$(CC) -O2 -w -Isrc $(SDLCF) $^ $(SDLLIB) -lm -o $@
 recomp: FightinSpirit-recomp
 
@@ -47,7 +47,7 @@ SDLW    ?= SDL2-mingw/x86_64-w64-mingw32
 WFLAGS   = -O2 -Isrc -IMusashi -I$(SDLW)/include/SDL2 -DFRONTEND -Dmain=SDL_main
 WLIBS    = -L$(SDLW)/lib -lmingw32 -lSDL2main -lSDL2 -mwindows -lcomdlg32 -lole32 -static-libgcc
 WMUS     = wbuild/m68kcpu.o wbuild/m68kops.o wbuild/m68kdasm.o wbuild/softfloat.o
-WFE      = wbuild/frontend.o wbuild/install.o wbuild/machine.o wbuild/hle.o wbuild/chipset.o wbuild/settings.o wbuild/menu.o wbuild/gl.o wbuild/fonts_data.o wbuild/tribute_data.o wbuild/setup_art.o
+WFE      = wbuild/frontend.o wbuild/install.o wbuild/machine.o wbuild/hle.o wbuild/chipset.o wbuild/settings.o wbuild/menu.o wbuild/gl.o wbuild/fonts_data.o wbuild/tribute_data.o wbuild/setup_art.o wbuild/lang.o
 WGEN     = $(patsubst gen/%.c,wbuild/gen_%.o,$(wildcard gen/*.c))
 wbuild/gen_%.o: gen/%.c src/rt.h src/machine.h
 	@mkdir -p wbuild; $(WCC) -O1 -w -Isrc -c $< -o $@
@@ -66,7 +66,7 @@ FightinSpirit.exe: $(WFE) wbuild/recomp_stub.o $(WMUS) wbuild/icon.o
 FightinSpirit-recomp.exe: $(WFE) wbuild/recomp.o $(WGEN) $(WMUS) wbuild/icon.o
 	$(WCC) -o $@ $^ $(WLIBS)
 recomp-windows: FightinSpirit-recomp.exe
-FightinSpirit-Setup.exe: src/setup.c src/setup_art.c src/install.c src/fonts_data.c wbuild/icon.o
+FightinSpirit-Setup.exe: src/setup.c src/setup_art.c src/install.c src/fonts_data.c src/lang.c wbuild/icon.o
 	$(WCC) -O2 -Isrc -I$(SDLW)/include/SDL2 -w -o $@ $^ $(WLIBS) -lshell32 -luuid
 
 clean:

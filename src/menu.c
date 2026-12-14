@@ -51,6 +51,7 @@ static const char *const c_picture[] = { "Rimasterizzata", "Classica (1996)" };
 static const char *const c_tribute[] = { "Fightin' Spirit (originale)", "Perpetual Craze (tributo)" };
 static const char *const c_led[] = { "Spento", "Automatico (come il CD32)" };
 static const char *const c_lang[] = { "English", "Italiano", "Deutsch" };
+static const char *const c_uilang[] = { "Italiano", "English" };
 static const char *const c_player[] = { "Nessuno", "Giocatore 1", "Giocatore 2" };
 static const char *const c_slot[] = { "1", "2", "3", "4" };
 static int slot_idx;
@@ -135,6 +136,7 @@ static const item_t items_system[] = {
     { IT_ACTION, "Salva lo stato (F5)", .action = act_save },
     { IT_ACTION, "Carica lo stato (F9)", .action = act_load },
     { IT_HDR, "Lingua" },
+    { IT_CHOICE, "Lingua dell'interfaccia", &cfg.ui_lang, CHOICES(c_uilang) },
     { IT_CHOICE, "Lingua del gioco (al prossimo avvio)", &cfg.lang, CHOICES(c_lang) },
     { IT_HDR, "Generale" },
     { IT_ACTION, "Ripristina le impostazioni predefinite", .action = act_defaults },
@@ -268,8 +270,10 @@ static font_t font(stbtt_fontinfo *f, int px)
     r.asc = (int)(a * r.scale + 0.5f); r.line = (int)((a - d) * r.scale + 0.5f);
     return r;
 }
+const char *tr(const char *s);
 static int text_w(font_t f, const char *s)
 {
+    s = tr(s);
     float x = 0; int prev = 0;
     while (*s) {
         int c = utf8_next(&s), adv, lsb;
@@ -311,6 +315,7 @@ enum { FLAT, FLAME, BLOOD, STORM };
 /* text with its top left corner at (x, y); returns the width */
 static int text(canvas_t *c, font_t f, const char *s, int x, int y, int style, int r, int g, int b)
 {
+    s = tr(s);
     int pad = style != FLAT ? f.line / 14 + 2 : 1, bw, bh;
     uint8_t *m = text_mask(f, s, pad, &bw, &bh);
 #define COV(i, j) ((i) < 0 || (j) < 0 || (i) >= bw || (j) >= bh ? 0 : m[(j) * bw + (i)])
@@ -380,7 +385,7 @@ static int text(canvas_t *c, font_t f, const char *s, int x, int y, int style, i
 static void item_value(const item_t *it, char *v, size_t n)
 {
     v[0] = 0;
-    if (it->type == IT_CHOICE) { int k = *it->val; if (k < 0 || k >= it->nchoices) k = 0; snprintf(v, n, "%s", it->choices[k]); }
+    if (it->type == IT_CHOICE) { int k = *it->val; if (k < 0 || k >= it->nchoices) k = 0; snprintf(v, n, "%s", tr(it->choices[k])); }
     else if (it->type == IT_PERC) snprintf(v, n, "%d%%", *it->val);
 }
 
@@ -388,6 +393,10 @@ static void ex_caption(int i, char *o, size_t n)
 {
     const char *s = fe_extra_name(i); while (*s >= '0' && *s <= '9') s++; while (*s == '_' || *s == '-' || *s == ' ') s++;
     size_t k = 0; for (; *s && *s != '.' && k + 1 < n; s++) o[k++] = *s == '_' ? ' ' : *s; o[k] = 0;
+    /* didascalie dei file messi dal setup, nella lingua dell'interfaccia */
+    static const char *pre[] = { "Copertina fronte", "Copertina retro", "Disco", "Manuale" };
+    for (int i = 0; i < 4; i++) { size_t l = strlen(pre[i]);
+        if (!strncmp(o, pre[i], l) && (o[l] == 0 || o[l] == ' ')) { char t[256]; snprintf(t, sizeof t, "%s%s", tr(pre[i]), o + l); snprintf(o, n, "%s", t); break; } }
 }
 /* immagine ARGB, porzione (sx0,sy0,sw,sh) scalata in (x0,y0,w,h), media su piu' campioni per le riduzioni forti */
 static void blit_sub(canvas_t *c, const uint32_t *px, int iw, int ih, double sx0, double sy0, double sw, double sh, int x0, int y0, int w, int h)
@@ -576,8 +585,8 @@ int menu_render(uint32_t *out, int W, int H)
             continue;
         }
         char v[128]; item_value(it, v, sizeof v);
-        if (it->type == IT_ACTION && it->action == act_load) { const char *si = fe_slot_info(slot_idx + 1); snprintf(v, sizeof v, "%s", si ? si : "vuoto"); }
-        if (it->type == IT_ACTION && it->action == act_save) { const char *si = fe_slot_info(slot_idx + 1); snprintf(v, sizeof v, "slot %d%s", slot_idx + 1, si ? "  (sovrascrive)" : ""); }
+        if (it->type == IT_ACTION && it->action == act_load) { const char *si = fe_slot_info(slot_idx + 1); snprintf(v, sizeof v, "%s", si ? si : tr("vuoto")); }
+        if (it->type == IT_ACTION && it->action == act_save) { const char *si = fe_slot_info(slot_idx + 1); snprintf(v, sizeof v, "slot %d%s", slot_idx + 1, si ? tr("  (sovrascrive)") : ""); }
         if (v[0]) {
             char str[200];
             if (it->type == IT_ACTION) snprintf(str, sizeof str, "%s", v);
@@ -690,6 +699,7 @@ static int draw_cmd(canvas_t *c, font_t fs, const char *cmd, int x, int y, int s
 /* testo a capo sulle parole; ritorna la y finale */
 static int wrap(canvas_t *c, font_t f, const char *s, int x, int y, int w, int ymax, int r, int g, int b)
 {
+    s = tr(s);
     char line[256] = ""; const char *p = s;
     while (*p) {
         const char *e = p; while (*e && *e != ' ') e++;

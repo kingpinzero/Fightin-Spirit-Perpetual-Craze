@@ -61,14 +61,17 @@ static int next_cp(const char **s)
     else if (c >= 0xe0) { c = '?'; while ((*p & 0xc0) == 0x80) p++; }
     *s = (const char *)p; return c;
 }
+const char *tr(const char *s); int lang_default(void); extern int ui_lang;
 static float text_w(font_t *f, const char *s)
 {
+    s = tr(s);
     float x = 0, y = 0; stbtt_aligned_quad q;
     while (*s) { int c = next_cp(&s); if (c < 32 || c > 255) c = '?'; stbtt_GetBakedQuad(f->ch, 1024, 1024, c - 32, &x, &y, &q, 1); }
     return x;
 }
 static void text(font_t *f, float x, float y, const char *s, SDL_Color col)
 {
+    s = tr(s);
     SDL_SetTextureColorMod(f->tex, col.r, col.g, col.b); SDL_SetTextureAlphaMod(f->tex, col.a);
     float cx = x, cy = y + f->ascent;
     while (*s) {
@@ -81,6 +84,7 @@ static void text(font_t *f, float x, float y, const char *s, SDL_Color col)
 }
 static void text_fit(font_t *f, float x, float y, float w, const char *s, SDL_Color col)
 {
+    s = tr(s);
     if (text_w(f, s) <= w) { text(f, x, y, s, col); return; }
     char b[1200]; size_t n = strlen(s), keep = n;
     while (keep > 8) { keep -= 2; size_t h = keep / 3; snprintf(b, sizeof b, "%.*s...%s", (int)h, s, s + n - (keep - h)); if (text_w(f, b) <= w) break; }
@@ -88,6 +92,7 @@ static void text_fit(font_t *f, float x, float y, float w, const char *s, SDL_Co
 }
 static void text_wrap(font_t *f, float x, float y, float w, const char *s, SDL_Color col, float lh)
 {
+    s = tr(s);
     char line[600] = ""; const char *p = s;
     while (*p) {
         const char *e = p; while (*e && *e != ' ') e++;
@@ -163,6 +168,7 @@ static void header(int x, int y, const char *num, const char *label)
 /* ---------------------------------------------------------------- finestre di dialogo */
 static int pickf(char *out, size_t n, int folder, const char *title, int kind)
 {
+    title = tr(title);
 #ifdef _WIN32
     wchar_t buf[1200] = L"", wt[200]; MultiByteToWideChar(CP_UTF8, 0, title, -1, wt, 200);
     if (folder) {
@@ -189,7 +195,7 @@ static int pickf(char *out, size_t n, int folder, const char *title, int kind)
 static int pick(char *out, size_t n, int folder, const char *title) { return pickf(out, n, folder, title, 0); }
 /* ---------------------------------------------------------------- stato */
 static char exf[4][1200], src[1200], dest[1200], src_info[600], src_err[600], here[1200];
-static int src_ok, shortcut = 1, lang = 1;
+static int src_ok, shortcut = 1, lang = 1, lang_touched;
 enum { ST_EDIT, ST_RUN, ST_DONE, ST_FAIL };
 static int state = ST_EDIT;
 static SDL_mutex *mtx; static float progress; static char lastline[600], fail_msg[700];
@@ -199,13 +205,13 @@ static int ends_with(const char *s, const char *e) { size_t a = strlen(s), b = s
 static void set_source(const char *p)
 {
     snprintf(src, sizeof src, "%s", p); src_ok = 0; src_err[0] = src_info[0] = 0;
-    if (!ends_with(p, ".cue")) { snprintf(src_err, sizeof src_err, "Serve il file .cue dell'immagine del CD (BIN/CUE)."); return; }
-    FILE *f = fopen(p, "r"); if (!f) { snprintf(src_err, sizeof src_err, "Non riesco ad aprire il file .cue."); return; }
+    if (!ends_with(p, ".cue")) { snprintf(src_err, sizeof src_err, tr("Serve il file .cue dell'immagine del CD (BIN/CUE).")); return; }
+    FILE *f = fopen(p, "r"); if (!f) { snprintf(src_err, sizeof src_err, tr("Non riesco ad aprire il file .cue.")); return; }
     char l[1200]; int tracks = 0, files = 0, data = 0;
     while (fgets(l, sizeof l, f)) { if (strstr(l, "TRACK")) { tracks++; if (strstr(l, "MODE1")) data++; } if (strstr(l, "FILE")) files++; }
     fclose(f);
-    if (tracks < 2 || !data) { snprintf(src_err, sizeof src_err, "Questo .cue non sembra quello di Fightin' Spirit CD32 (%d tracce).", tracks); return; }
-    snprintf(src_info, sizeof src_info, "Trovato: immagine del CD con %d tracce (1 dati, %d audio) in %d file.", tracks, tracks - data, files);
+    if (tracks < 2 || !data) { snprintf(src_err, sizeof src_err, tr("Questo .cue non sembra quello di Fightin' Spirit CD32 (%d tracce)."), tracks); return; }
+    snprintf(src_info, sizeof src_info, tr("Trovato: immagine del CD con %d tracce (1 dati, %d audio) in %d file."), tracks, tracks - data, files);
     src_ok = 1;
 }
 static void on_progress(const char *line, double f)
@@ -252,13 +258,13 @@ static int install_thread(void *u)
 {
     (void)u; char a[1400], b[1400]; const char *err = NULL;
 #ifdef _WIN32
-    static const char *files[] = { "FightinSpirit.exe", "SDL2.dll", "LEGGIMI.txt", "OFL-Anton.txt", "OFL-Barlow.txt" };
+    static const char *files[] = { "FightinSpirit.exe", "SDL2.dll", "LEGGIMI.txt", "README.txt", "OFL-Anton.txt", "OFL-Barlow.txt" };
 #else
-    static const char *files[] = { "FightinSpirit", "fightin-spirit.png", "LEGGIMI.txt", "OFL-Anton.txt", "OFL-Barlow.txt" };
+    static const char *files[] = { "FightinSpirit", "fightin-spirit.png", "LEGGIMI.txt", "README.txt", "OFL-Anton.txt", "OFL-Barlow.txt" };
 #endif
     make_dirs(dest);
     on_progress("Copio il programma...", 0);
-    for (int i = 0; i < 5 && !err; i++) {
+    for (int i = 0; i < (int)(sizeof files / sizeof *files) && !err; i++) {
         snprintf(a, sizeof a, "%s%s", here, files[i]); snprintf(b, sizeof b, "%s" SEP "%s", dest, files[i]);
         if (!copy_file(a, b) && i < 2) err = i == 0 ? "Non trovo il programma del gioco accanto al setup, oppure non posso scrivere nella cartella scelta." : "Manca un file accanto al setup (SDL2.dll o l'icona).";
     }
@@ -272,7 +278,7 @@ static int install_thread(void *u)
     if (!err) {
         snprintf(b, sizeof b, "%s" SEP "fs.ini", dest);
         FILE *f = fopen(b, "r");
-        if (!f) { f = fopen(b, "w"); if (f) { fprintf(f, "[sistema]\nlanguage=%d\n", lang); fclose(f); } }
+        if (!f) { f = fopen(b, "w"); if (f) { fprintf(f, "[sistema]\nlanguage=%d\nui_language=%d\n", lang, ui_lang); fclose(f); } }
         else fclose(f);
         { static const char *nm[4] = { "01_Copertina_fronte", "02_Copertina_retro", "03_Disco", "10_Manuale" };
           snprintf(a, sizeof a, "%s" SEP "FightinSpirit_data" SEP "extra", dest);
@@ -320,6 +326,11 @@ static int draw(void)
     const char *sub = "installazione";
     (void)sub;
 
+    /* lingua del setup (e del menu del gioco): IT / EN */
+    if (button(W - 54 - 120, 34, 120, 32, ui_lang ? "Italiano" : "English", state == ST_EDIT, 0)) {
+        ui_lang = !ui_lang; if (!lang_touched) lang = ui_lang ? 0 : 1;
+        if (src[0]) { char t[1200]; snprintf(t, sizeof t, "%s", src); set_source(t); }
+    }
     int edit = state == ST_EDIT, x0 = 54, fw = W - 108; char p[1200];
     header(x0, 156, "1", "La tua immagine del CD");
     field(x0, 194, fw - 170, 36, src, "trascina qui il file .cue dell'immagine BIN/CUE del CD32");
@@ -337,8 +348,8 @@ static int draw(void)
     { int lx = x0 + 240, lw = 260;
       fill(lx, 398, lw, 32, (SDL_Color){ 6, 8, 20, 225 }); frame(lx, 398, lw, 32, BRONZE_D, 1);
       text(body, lx + (lw - text_w(body, lang_names[lang])) / 2, 403, lang_names[lang], GOLD);
-      if (button(lx - 40, 398, 32, 32, "<", edit, 0)) lang = (lang + 2) % 3;
-      if (button(lx + lw + 8, 398, 32, 32, ">", edit, 0)) lang = (lang + 1) % 3; }
+      if (button(lx - 40, 398, 32, 32, "<", edit, 0)) { lang = (lang + 2) % 3; lang_touched = 1; }
+      if (button(lx + lw + 8, 398, 32, 32, ">", edit, 0)) { lang = (lang + 1) % 3; lang_touched = 1; } }
     checkbox(x0, 448, "Collegamento sul desktop", &shortcut, edit);
 
     header(x0, 492, "4", "Copertina, disco e manuale (facoltativo)");
@@ -350,7 +361,7 @@ static int draw(void)
           if (exf[k][0]) fill(bx + 8, 530 + 14, 8, 8, OKC);
       }
       if (button(x0 + fw - 150, 530, 150, 36, "Hall of Light", 1, 0)) SDL_OpenURL("https://amiga.abime.net/games/view/fightin-spirit#scans");
-      char st[1300] = ""; for (int k = 0; k < 4; k++) if (exf[k][0]) { const char *b2 = exf[k] + strlen(exf[k]); while (b2 > exf[k] && b2[-1] != '/' && b2[-1] != '\\') b2--; snprintf(st + strlen(st), sizeof st - strlen(st), "%s%s: %s", st[0] ? "    " : "", lab[k], b2); }
+      char st[1300] = ""; for (int k = 0; k < 4; k++) if (exf[k][0]) { const char *b2 = exf[k] + strlen(exf[k]); while (b2 > exf[k] && b2[-1] != '/' && b2[-1] != '\\') b2--; snprintf(st + strlen(st), sizeof st - strlen(st), "%s%s: %s", st[0] ? "    " : "", tr(lab[k]), b2); }
       if (st[0]) text_fit(small, x0 + 2, 574, fw, st, OKC); }
     int by = H - 104;
     if (state == ST_EDIT) {
@@ -394,6 +405,7 @@ int main(int argc, char **argv)
                 SDL_SetTextureBlendMode(logo_tex, SDL_BLENDMODE_BLEND); SDL_SetTextureScaleMode(logo_tex, SDL_ScaleModeBest); logo_w = w; logo_h = h; stbi_image_free(px); }
       px = stbi_load_from_memory(art_icon, (int)art_icon_size, &w, &h, &n, 4);
       if (px) { SDL_Surface *sf = SDL_CreateRGBSurfaceWithFormatFrom(px, w, h, 32, w * 4, SDL_PIXELFORMAT_RGBA32); if (sf) { SDL_SetWindowIcon(win, sf); SDL_FreeSurface(sf); } stbi_image_free(px); } }
+    ui_lang = getenv("FS_SETUP_LANG") ? atoi(getenv("FS_SETUP_LANG")) : lang_default(); lang = ui_lang ? 0 : 1;
     if (getenv("FS_SETUP_SRC")) set_source(getenv("FS_SETUP_SRC"));
     if (getenv("FS_SETUP_MAN")) snprintf(exf[3], sizeof exf[3], "%s", getenv("FS_SETUP_MAN"));
     if (getenv("FS_SETUP_DEST")) snprintf(dest, sizeof dest, "%s", getenv("FS_SETUP_DEST"));
