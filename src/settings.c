@@ -25,7 +25,7 @@ static const struct { const char *key; int *val; int lo, hi; } keys[] = {
     { "scanlines", &cfg.scanline, 0, 100 }, { "curvature", &cfg.curvature, 0, 100 }, { "mask", &cfg.mask, 0, 1 },
     { "glow", &cfg.glow, 0, 1 }, { "vignette", &cfg.vignette, 0, 1 }, { "vsync", &cfg.vsync, 0, 1 },
     { "classic", &cfg.classic, 0, 1 }, { "skip_intro", &cfg.skip_intro, 0, 1 }, { "skip_waits", &cfg.skip_waits, 0, 1 }, { "fast_load", &cfg.fast_load, 0, 1 }, { "panels", &cfg.panels, 0, 1 }, { "widescreen", &cfg.widescreen, 0, 1 }, { "crop", &cfg.crop, 0, 1 }, { "tribute", &cfg.tribute, 0, 1 }, { "move_lt", &cfg.mv_lt, 0, 4 }, { "move_rt", &cfg.mv_rt, 0, 4 }, { "move_lb", &cfg.mv_lb, 0, 4 }, { "move_rb", &cfg.mv_rb, 0, 4 }, { "move_keys", &cfg.mv_keys, 0, 1 },
-    { "music", &cfg.music, 0, 150 }, { "sound", &cfg.sound, 0, 150 }, { "stereo", &cfg.stereo, 0, 100 }, { "amiga_filter", &cfg.ledfilter, 0, 1 },
+    { "music", &cfg.music, 0, 150 }, { "music_source", &cfg.music_src, 0, 1 }, { "sound", &cfg.sound, 0, 150 }, { "stereo", &cfg.stereo, 0, 100 }, { "amiga_filter", &cfg.ledfilter, 0, 1 },
     { "pad1", &cfg.pad1, 0, 2 }, { "pad2", &cfg.pad2, 0, 2 },
     { "cheat_super", &cfg.ch_super, 0, 1 }, { "cheat_sd_power", &cfg.ch_sd, 0, 1 }, { "cheat_judge", &cfg.ch_judge, 0, 1 },
     { "language", &cfg.lang, 0, 2 }, { "ui_language", &cfg.ui_lang, 0, 1 }, { "slot", &cfg.slot, 1, 4 },

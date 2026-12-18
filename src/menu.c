@@ -49,6 +49,7 @@ static const char *const c_aspect[] = { "4:3", "4:3 multipli interi", "Adatta al
 static const char *const c_filter[] = { "Nitido", "Morbido", "Scanline", "CRT" };
 static const char *const c_picture[] = { "Rimasterizzata", "Classica (1996)" };
 static const char *const c_tribute[] = { "Fightin' Spirit (originale)", "Perpetual Craze (tributo)" };
+static const char *const c_musicsrc[] = { "CD audio", "Amiga (floppy)" };
 static const char *const c_led[] = { "Spento", "Automatico (come il CD32)" };
 static const char *const c_lang[] = { "English", "Italiano", "Deutsch" };
 static const char *const c_uilang[] = { "Italiano", "English" };
@@ -101,8 +102,11 @@ static const item_t items_remaster[] = {
 };
 static const item_t items_audio[] = {
     { IT_HDR, "Volume" },
-    { IT_PERC, "Musica (CD)", &cfg.music, .lo = 0, .hi = 150, .step = 10 },
+    { IT_PERC, "Musica", &cfg.music, .lo = 0, .hi = 150, .step = 10 },
     { IT_PERC, "Effetti e voci", &cfg.sound, .lo = 0, .hi = 150, .step = 10 },
+    { IT_HDR, "Musiche degli incontri" },
+    { IT_CHOICE, "Musica degli stage", &cfg.music_src, CHOICES(c_musicsrc) },
+    { IT_INFO, "Musiche Amiga", .info = "dai tuoi dischi floppy (ADF o WHDLoad), importate con il setup" },
     { IT_HDR, "Paula" },
     { IT_PERC, "Separazione stereo", &cfg.stereo, .lo = 0, .hi = 100, .step = 10 },
     { IT_CHOICE, "Filtro audio Amiga", &cfg.ledfilter, CHOICES(c_led) },

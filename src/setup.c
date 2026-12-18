@@ -29,9 +29,11 @@ static SDL_Texture *logo_tex; static int logo_w, logo_h;
 extern const unsigned char font_title[], font_body[];
 int pdf_extract_jpegs(const char *pdf, const char *outdir, const char *base);
 const char *install_from_cue(const char *cue, const char *outdir, void (*progress)(const char *, double));
+const char *amiga_import(const char *src, const char *datadir, void (*progress)(const char *, double));
+int amiga_probe(const char *src, char *msg, size_t n);
 
 static SDL_Window *win; static SDL_Renderer *ren;
-static const int W = 960, H = 760;
+static const int W = 960, H = 880;
 
 /* ---------------------------------------------------------------- font (stb_truetype cotto in una texture) */
 typedef struct { SDL_Texture *tex; stbtt_bakedchar ch[224]; float size; int ascent; const unsigned char *ttf; } font_t;
@@ -178,13 +180,13 @@ static int pickf(char *out, size_t n, int folder, const char *title, int kind)
         if (id) CoTaskMemFree(id); CoUninitialize(); if (!ok) return 0;
     } else {
         OPENFILENAMEW o = { 0 }; o.lStructSize = sizeof o; o.lpstrFile = buf; o.nMaxFile = 1200; o.lpstrTitle = wt;
-        o.lpstrFilter = kind == 1 ? L"Immagini (png, jpg)\0*.png;*.jpg;*.jpeg\0Tutti i file\0*.*\0\0" : kind == 2 ? L"Manuale (pdf, png, jpg)\0*.pdf;*.png;*.jpg;*.jpeg\0Tutti i file\0*.*\0\0" : L"Immagine CD (cue)\0*.cue\0Tutti i file\0*.*\0\0"; o.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
+        o.lpstrFilter = kind == 3 ? L"Dischi Amiga (adf)\0*.adf\0Tutti i file\0*.*\0\0" : kind == 1 ? L"Immagini (png, jpg)\0*.png;*.jpg;*.jpeg\0Tutti i file\0*.*\0\0" : kind == 2 ? L"Manuale (pdf, png, jpg)\0*.pdf;*.png;*.jpg;*.jpeg\0Tutti i file\0*.*\0\0" : L"Immagine CD (cue)\0*.cue\0Tutti i file\0*.*\0\0"; o.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
         if (!GetOpenFileNameW(&o)) return 0;
     }
     WideCharToMultiByte(CP_ACP, 0, buf, -1, out, (int)n, NULL, NULL);
     return 1;
 #else
-    char cmd[600]; snprintf(cmd, sizeof cmd, "zenity --file-selection %s --title=\"%s\" %s 2>/dev/null", folder ? "--directory" : "", title, folder ? "" : kind == 1 ? "--file-filter=\"*.png *.jpg *.jpeg\"" : kind == 2 ? "--file-filter=\"*.pdf *.png *.jpg\"" : "--file-filter=\"*.cue *.CUE\"");
+    char cmd[600]; snprintf(cmd, sizeof cmd, "zenity --file-selection %s --title=\"%s\" %s 2>/dev/null", folder ? "--directory" : "", title, folder ? "" : kind == 3 ? "--file-filter=\"*.adf *.ADF\"" : kind == 1 ? "--file-filter=\"*.png *.jpg *.jpeg\"" : kind == 2 ? "--file-filter=\"*.pdf *.png *.jpg\"" : "--file-filter=\"*.cue *.CUE\"");
     FILE *p = popen(cmd, "r"); if (!p) return 0;
     char line[1200] = ""; if (!fgets(line, sizeof line, p)) line[0] = 0; pclose(p);
     line[strcspn(line, "\r\n")] = 0; if (!line[0]) return 0;
@@ -196,6 +198,20 @@ static int pick(char *out, size_t n, int folder, const char *title) { return pic
 /* ---------------------------------------------------------------- stato */
 static char exf[4][1200], src[1200], dest[1200], src_info[600], src_err[600], here[1200];
 static int src_ok, shortcut = 1, lang = 1, lang_touched;
+static char amsrc[1200], am_info[300], am_err[300]; static int am_ok;
+static void set_amiga(const char *p)
+{
+    snprintf(amsrc, sizeof amsrc, "%s", p); am_ok = 0; am_info[0] = am_err[0] = 0;
+    char m[300]; int n = amiga_probe(p, m, sizeof m);
+    if (n <= 0) { snprintf(am_err, sizeof am_err, "%s", tr(m)); return; }
+    int disks = 0; sscanf(m, "%*d|%d", &disks);
+    snprintf(am_info, sizeof am_info, tr("Trovate %d musiche degli stage e la loro replay."), n); am_ok = 1;
+}
+static int existing_install(void)
+{
+    char p[1400]; snprintf(p, sizeof p, "%s" SEP "FightinSpirit_data" SEP "installed.ok", dest);
+    FILE *f = fopen(p, "rb"); if (f) fclose(f); return f != NULL;
+}
 enum { ST_EDIT, ST_RUN, ST_DONE, ST_FAIL };
 static int state = ST_EDIT;
 static SDL_mutex *mtx; static float progress; static char lastline[600], fail_msg[700];
@@ -271,14 +287,19 @@ static int install_thread(void *u)
 #ifndef _WIN32
     if (!err) { snprintf(b, sizeof b, "%s" SEP "FightinSpirit", dest); chmod(b, 0755); }
 #endif
-    if (!err) {
+    if (!err && src_ok) {
         snprintf(b, sizeof b, "%s" SEP "FightinSpirit_data", dest); make_dirs(b);
         err = install_from_cue(src, b, on_progress);
+    }
+    const char *amerr = NULL;
+    if (!err && am_ok) {
+        snprintf(b, sizeof b, "%s" SEP "FightinSpirit_data", dest);
+        amerr = amiga_import(amsrc, b, on_progress);
     }
     if (!err) {
         snprintf(b, sizeof b, "%s" SEP "fs.ini", dest);
         FILE *f = fopen(b, "r");
-        if (!f) { f = fopen(b, "w"); if (f) { fprintf(f, "[sistema]\nlanguage=%d\nui_language=%d\n", lang, ui_lang); fclose(f); } }
+        if (!f) { f = fopen(b, "w"); if (f) { fprintf(f, "[audio]\nmusic_source=%d\n[sistema]\nlanguage=%d\nui_language=%d\n", am_ok, lang, ui_lang); fclose(f); } }
         else fclose(f);
         { static const char *nm[4] = { "01_Copertina_fronte", "02_Copertina_retro", "03_Disco", "10_Manuale" };
           snprintf(a, sizeof a, "%s" SEP "FightinSpirit_data" SEP "extra", dest);
@@ -296,7 +317,8 @@ static int install_thread(void *u)
     }
     SDL_LockMutex(mtx);
     if (err) { state = ST_FAIL; snprintf(fail_msg, sizeof fail_msg, "%s", err); }
-    else { state = ST_DONE; progress = 1; snprintf(lastline, sizeof lastline, "Installato. I dati vengono dal tuo CD: il programma non ne contiene."); }
+    else if (amerr) { state = ST_DONE; progress = 1; snprintf(lastline, sizeof lastline, "%s %s", tr("Installato, ma senza musiche Amiga:"), tr(amerr)); }
+    else { state = ST_DONE; progress = 1; snprintf(lastline, sizeof lastline, "%s", tr(src_ok ? (am_ok ? "Installato, con le musiche Amiga. I dati vengono dai tuoi dischi: il programma non ne contiene." : "Installato. I dati vengono dal tuo CD: il programma non ne contiene.") : "Aggiornato. Le musiche Amiga si scelgono nel menu F1, scheda AUDIO.")); }
     SDL_UnlockMutex(mtx);
     return 0;
 }
@@ -363,10 +385,17 @@ static int draw(void)
       if (button(x0 + fw - 150, 530, 150, 36, "Hall of Light", 1, 0)) SDL_OpenURL("https://amiga.abime.net/games/view/fightin-spirit#scans");
       char st[1300] = ""; for (int k = 0; k < 4; k++) if (exf[k][0]) { const char *b2 = exf[k] + strlen(exf[k]); while (b2 > exf[k] && b2[-1] != '/' && b2[-1] != '\\') b2--; snprintf(st + strlen(st), sizeof st - strlen(st), "%s%s: %s", st[0] ? "    " : "", tr(lab[k]), b2); }
       if (st[0]) text_fit(small, x0 + 2, 574, fw, st, OKC); }
-    int by = H - 104;
+    header(x0, 668, "5", "Musiche Amiga dei floppy (facoltativo)");
+    field(x0, 706, fw - 340, 36, amsrc, "un ADF dei dischi (cerco gli altri accanto) o la cartella WHDLoad");
+    if (button(x0 + fw - 325, 706, 155, 36, "ADF...", edit, 0)) { if (amsrc[0]) { amsrc[0] = 0; am_ok = 0; am_info[0] = am_err[0] = 0; } else if (pickf(p, sizeof p, 0, "Un disco di Fightin' Spirit (ADF)", 3)) set_amiga(p); }
+    if (button(x0 + fw - 155, 706, 155, 36, "WHDLoad...", edit, 0) && pick(p, sizeof p, 1, "Cartella dell'installazione WHDLoad")) set_amiga(p);
+    if (am_err[0]) text_fit(body, x0 + 2, 749, fw, am_err, ERRC); else if (am_info[0]) text_fit(body, x0 + 2, 749, fw, am_info, OKC);
+    else if (state == ST_EDIT) text_fit(small, x0 + 2, 750, fw, "Per avere anche le musiche della versione floppy (ECS). Su un gioco gia' installato basta questo: il pulsante diventa AGGIORNA.", GREY);
+    int by = H - 98;
     if (state == ST_EDIT) {
-        text_wrap(small, x0, 600, fw, "Su Hall of Light (versione CD32): clic destro sull'immagine, \"Salva immagine con nome\". Il manuale e' il PDF multilingua della sezione Manuals (versione AGA, uguale per il CD32). Un clic su un pulsante gia' scelto lo toglie. Si vedono nella scheda EXTRA del menu F1.", GREY, 19);
-        if (button(W / 2 - 150, by, 300, 58, "INSTALLA", src_ok && dest[0], 1)) {
+        text_wrap(small, x0, 598, fw, "Su Hall of Light (versione CD32): clic destro sull'immagine, \"Salva immagine con nome\". Il manuale e' il PDF multilingua della sezione Manuals (versione AGA, uguale per il CD32). Un clic su un pulsante gia' scelto lo toglie. Si vedono nella scheda EXTRA del menu F1.", GREY, 19);
+        int upd = !src_ok && am_ok && existing_install();
+        if (button(W / 2 - 150, by, 300, 58, upd ? "AGGIORNA" : "INSTALLA", (src_ok || upd) && dest[0], 1)) {
             state = ST_RUN; progress = 0; lastline[0] = 0; SDL_DetachThread(SDL_CreateThread(install_thread, "install", NULL));
         }
     } else {
@@ -409,6 +438,7 @@ int main(int argc, char **argv)
     if (getenv("FS_SETUP_SRC")) set_source(getenv("FS_SETUP_SRC"));
     if (getenv("FS_SETUP_MAN")) snprintf(exf[3], sizeof exf[3], "%s", getenv("FS_SETUP_MAN"));
     if (getenv("FS_SETUP_DEST")) snprintf(dest, sizeof dest, "%s", getenv("FS_SETUP_DEST"));
+    if (getenv("FS_SETUP_AMIGA")) set_amiga(getenv("FS_SETUP_AMIGA"));
     int autorun = getenv("FS_SETUP_AUTO") != NULL, frames = 0, run = 1;
     while (run) {
         SDL_Event e; clicked = 0;
@@ -416,9 +446,9 @@ int main(int argc, char **argv)
             if (e.type == SDL_QUIT) { if (state != ST_RUN) run = 0; }
             else if (e.type == SDL_MOUSEMOTION) { mx = e.motion.x; my = e.motion.y; }
             else if (e.type == SDL_MOUSEBUTTONDOWN && e.button.button == SDL_BUTTON_LEFT) { mx = e.button.x; my = e.button.y; clicked = 1; }
-            else if (e.type == SDL_DROPFILE) { if (state == ST_EDIT) set_source(e.drop.file); SDL_free(e.drop.file); }
+            else if (e.type == SDL_DROPFILE) { if (state == ST_EDIT) { if (ends_with(e.drop.file, ".adf")) set_amiga(e.drop.file); else set_source(e.drop.file); } SDL_free(e.drop.file); }
         }
-        if (autorun && state == ST_EDIT && src_ok) { state = ST_RUN; SDL_DetachThread(SDL_CreateThread(install_thread, "install", NULL)); }
+        if (autorun && state == ST_EDIT && (src_ok || (am_ok && existing_install()))) { state = ST_RUN; SDL_DetachThread(SDL_CreateThread(install_thread, "install", NULL)); }
         if (draw()) run = 0;
         frames++;
         if (getenv("FS_SETUP_SHOT") && (frames == 3 || (autorun && (state == ST_DONE || state == ST_FAIL)))) {

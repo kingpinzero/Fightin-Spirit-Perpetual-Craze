@@ -50,6 +50,10 @@ L'interfaccia (setup, menu F1, pannelli delle mosse, riquadro della pausa) è in
 - Il setup parte nella lingua del sistema; il pulsante in alto a destra la cambia, e la lingua del gioco la segue se non la cambi tu.
 - Nel gioco: **F1 → Sistema → Lingua dell'interfaccia** (subito) e **Lingua del gioco** (al prossimo avvio).
 
+### Musiche Amiga
+
+Gli incontri possono avere le musiche della **versione floppy (ECS)** al posto delle tracce del CD. Al punto 5 del setup scegli una delle **tue** immagini ADF (gli altri dischi li cerca nella stessa cartella) o la cartella di un'installazione WHDLoad (sperimentale): il setup estrae le 12 musiche degli stage e la replay originale del floppy (su un gioco già installato il pulsante diventa *AGGIORNA* e il CD non serve). Si cambiano in *F1 → Audio → Musica degli stage*, anche durante un incontro. La replay gira su un contesto 68k e canali Paula tutti suoi: i tempi del gioco non cambiano.
+
 ### Comandi
 
 | | Giocatore 1 | Giocatore 2 | Joypad |

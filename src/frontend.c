@@ -364,6 +364,9 @@ void plat_settings_changed(void) {
     tribute_menu_logo();
     fx_gain = 1.6 * cfg.sound / 100.0; cd_gain = 0.6 * cfg.music / 100.0;
     stereo_sep = cfg.stereo / 100.0; led_filter_mode = cfg.ledfilter;
+    { extern void amus_set_enabled(int); extern int amus_available(void), amus_enabled; static int warned;
+      if (cfg.music_src && !amus_available()) { if (menu_open && !warned) menu_message("Musiche Amiga non installate: importale dai dischi floppy con il setup"); warned = 1; } else warned = 0;
+      amus_set_enabled(cfg.music_src); }
     cheat_flags = (cfg.ch_super ? 1 : 0) | (cfg.ch_sd ? 2 : 0) | (cfg.ch_judge ? 4 : 0);
     if (win && cfg.fullscreen != cur_fullscreen) { cur_fullscreen = cfg.fullscreen; SDL_SetWindowFullscreen(win, cfg.fullscreen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0); }
     if (cfg.vsync != cur_vsync) { cur_vsync = cfg.vsync; if (use_gl) gl_set_vsync(cfg.vsync); }

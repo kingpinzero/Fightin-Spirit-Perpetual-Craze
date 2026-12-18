@@ -66,15 +66,16 @@ void mem_w32(uint32_t a, uint32_t v) {
 }
 
 // callback Musashi
-unsigned int m68k_read_memory_8(unsigned int a) { return mem_r8(a); }
-unsigned int m68k_read_memory_16(unsigned int a) { return mem_r16(a); }
-unsigned int m68k_read_memory_32(unsigned int a) { return mem_r32(a); }
+extern int amus_active; unsigned amus_r8(unsigned), amus_r16(unsigned), amus_r32(unsigned); void amus_w8(unsigned, unsigned), amus_w16(unsigned, unsigned), amus_w32(unsigned, unsigned);
+unsigned int m68k_read_memory_8(unsigned int a) { if (amus_active) return amus_r8(a); return mem_r8(a); }
+unsigned int m68k_read_memory_16(unsigned int a) { if (amus_active) return amus_r16(a); return mem_r16(a); }
+unsigned int m68k_read_memory_32(unsigned int a) { if (amus_active) return amus_r32(a); return mem_r32(a); }
 unsigned int m68k_read_disassembler_8(unsigned int a) { return mem_r8(a); }
 unsigned int m68k_read_disassembler_16(unsigned int a) { return mem_r16(a); }
 unsigned int m68k_read_disassembler_32(unsigned int a) { return mem_r32(a); }
-void m68k_write_memory_8(unsigned int a, unsigned int v) { mem_w8(a, v); }
-void m68k_write_memory_16(unsigned int a, unsigned int v) { mem_w16(a, v); }
-void m68k_write_memory_32(unsigned int a, unsigned int v) { mem_w32(a, v); }
+void m68k_write_memory_8(unsigned int a, unsigned int v) { if (amus_active) { amus_w8(a, v); return; } mem_w8(a, v); }
+void m68k_write_memory_16(unsigned int a, unsigned int v) { if (amus_active) { amus_w16(a, v); return; } mem_w16(a, v); }
+void m68k_write_memory_32(unsigned int a, unsigned int v) { if (amus_active) { amus_w32(a, v); return; } mem_w32(a, v); }
 
 // ---------------------------------------------------------------- CPU comune
 void cpu_set_sr(uint16_t sr) {
@@ -128,6 +129,7 @@ int interp_limit = -1;
 uint32_t count_pc = 0xFFFFFFFF; uint64_t count_hits;          // per la verifica: numero esatto di istruzioni
 int recomp_has_block(uint32_t pc);
 void mach_instr_hook(unsigned int pc) {
+    if (amus_active) return;
     if (interp_limit >= 0) { if (interp_limit == 0) { m68k_hook_abort = 1; return; } interp_limit--; return; }
     if (hle_is_hle_pc(pc)) { interp_stop = 1; m68k_hook_abort = 1; return; }
     if (use_recomp && recomp_has_block(pc)) { m68k_hook_abort = 1; return; }

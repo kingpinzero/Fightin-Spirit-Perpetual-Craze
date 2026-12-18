@@ -1,4 +1,4 @@
-FIGHTIN' SPIRIT CD32 - Perpetual Craze Edition, version 1.1
+FIGHTIN' SPIRIT CD32 - Perpetual Craze Edition, version 1.2
 ===========================================================
 Native Windows and Linux remaster of the Light Shock fighting game (1996).
 The program contains no game data and no game code: everything is read from
@@ -29,6 +29,19 @@ INSTALLATION
    FightinSpirit.exe alone also asks for the .cue on its first start and
    installs the data next to itself.
    To uninstall, delete the folder.
+
+AMIGA MUSIC (floppy version)
+  Fights can use the music of the floppy (ECS) version instead of the CD
+  tracks. You need YOUR disks: the 4 ADF images (pick one at step 5 of the
+  setup, the others are searched in the same folder) or the folder of a
+  WHDLoad install (experimental). The setup extracts the 12 stage tunes and their original
+  replay routine; for a game already installed step 5 is enough (the button
+  becomes UPDATE, no CD needed).
+  Choose it in F1 > Audio > Stage music: CD audio or Amiga (floppy), even in
+  the middle of a fight. The tunes play with the floppy replay on a separate
+  processor and Paula; volume and stereo separation follow the menu. The
+  floppy has no own tune for stages J and K: K uses I's, J uses K's. Intro,
+  menus and endings stay the CD ones.
 
 LANGUAGE
   The setup starts in the Windows language (Italian or English); the button

@@ -1,4 +1,4 @@
-FIGHTIN' SPIRIT CD32 - Perpetual Craze Edition, versione 1.1
+FIGHTIN' SPIRIT CD32 - Perpetual Craze Edition, versione 1.2
 =============================================================
 Remaster nativo per Windows e Linux del picchiaduro Light Shock (1996).
 Il programma non contiene dati ne' codice del gioco: tutto viene letto dalla
@@ -60,6 +60,19 @@ COPERTINA, DISCO E MANUALE (scheda EXTRA del menu F1)
   multilingua della sezione Manuals (versione AGA, uguale per il CD32).
   Si possono anche aggiungere dopo, nella cartella FightinSpirit_data\extra
   (PNG, JPG o PDF; l'ordine segue il nome del file).
+
+MUSICHE AMIGA (versione floppy)
+  Gli incontri possono avere le musiche della versione floppy (ECS) al posto
+  delle tracce del CD. Servono i TUOI dischi: le 4 immagini ADF (ne indichi una
+  al punto 5 del setup, le altre le cerco nella stessa cartella) oppure la
+  cartella di un'installazione WHDLoad (sperimentale). Il setup estrae le 12 musiche degli
+  stage e la loro replay originale; su un gioco gia' installato basta il punto
+  5 (il pulsante diventa AGGIORNA, il CD non serve).
+  Si scelgono in F1 > Audio > Musica degli stage: CD audio o Amiga (floppy),
+  anche durante un incontro. Le musiche suonano con la replay del floppy su un
+  processore e una Paula separati; volume e separazione stereo sono quelli del
+  menu. Sul floppy gli stage J e K non hanno una musica propria: K usa quella
+  di I, J quella di K. Intro, menu e finali restano quelli del CD.
 
 LINGUA
   Il setup parte nella lingua di Windows (italiano o inglese); il pulsante in

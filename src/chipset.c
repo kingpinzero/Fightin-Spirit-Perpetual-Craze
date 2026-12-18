@@ -225,11 +225,13 @@ static int cd_open(int t) {
     cdf = fopen(path, "rb"); if (!cdf) return 0;
     fseek(cdf, 150 * 2352, SEEK_SET); cdbuf_n = cdbuf_pos = 0; cd_track = t; return 1;
 }
+void amus_track(int track); void amus_pause(int p); int amus_playing(void); void amus_sample(int *l, int *r); void amus_frame(void); void amus_state_loaded(int track, int playing);
 void audio_cd_play(int track, int n) {
+    amus_track(track > 1 ? track : 0); amus_pause(0);
     if (track <= 1) { if (cdf) fclose(cdf); cdf = 0; return; }
     cd_left = n - 1; cd_paused = 0; cd_open(track);
 }
-void audio_cd_pause(int p) { cd_paused = p; }
+void audio_cd_pause(int p) { cd_paused = p; amus_pause(p); }
 void audio_cd_attenuate(int target, int cdframes) {
     cd_vol_target = target / 32767.0; if (cd_vol_target > 1) cd_vol_target = 1;
     double samples = cdframes > 0 ? cdframes * 588.0 : 1;
@@ -237,6 +239,14 @@ void audio_cd_attenuate(int target, int cdframes) {
     if (cdframes <= 0) cd_vol = cd_vol_target;
 }
 static void cd_sample(int *l, int *r) {
+    if (amus_playing()) {   /* musica Amiga al posto del CD: il CD va avanti muto (tempi del gioco invariati) */
+        int al, ar; amus_sample(&al, &ar);
+        if (cdf && !cd_paused) { if (cdbuf_pos >= cdbuf_n) { cdbuf_n = (int)fread(cdbuf, 4, 1024, cdf); cdbuf_pos = 0; if (cdbuf_n <= 0) { if (cd_left > 0) { cd_left--; cd_open(cd_track + 1); } else { fclose(cdf); cdf = 0; } } } else cdbuf_pos++; }
+        if (cd_vol != cd_vol_target) { cd_vol += cd_vol_step; if ((cd_vol_step > 0 && cd_vol > cd_vol_target) || (cd_vol_step < 0 && cd_vol < cd_vol_target)) cd_vol = cd_vol_target; }
+        double a = (1 + stereo_sep) / 2, b = (1 - stereo_sep) / 2, g = 1.25 * 1.6 / 0.6 * cd_gain * cd_vol;
+        *l = (int)((al * a + ar * b) * g); *r = (int)((ar * a + al * b) * g);
+        return;
+    }
     if (!cdf || cd_paused) return;
     if (cdbuf_pos >= cdbuf_n) {
         cdbuf_n = (int)fread(cdbuf, 4, 1024, cdf); cdbuf_pos = 0;
@@ -655,6 +665,7 @@ void chipset_init(void) {
 
 // istantanee PPM
 void chipset_frame_done(void) {
+    amus_frame();
     if (getenv("CHIPDUMP") && frame_no == (uint64_t)atoi(getenv("CHIPDUMP"))) {
         fprintf(stderr, "dmacon=%04x bplcon0=%04x 1=%04x 2=%04x 3=%04x 4=%04x fmode=%04x diw=%04x/%04x ddf=%04x/%04x cop1=%06x\n", dmacon, REG(0x100), REG(0x102), REG(0x104), REG(0x106), REG(0x10C), REG(0x1FC), REG(0x8E), REG(0x90), REG(0x92), REG(0x94), cop1lc);
         for (int i = 0; i < 8; i++) fprintf(stderr, " spr%d pt=%06x pos=%04x ctl=%04x st=%d\n", i, sprpt[i], spr_pos[i], spr_ctl[i], spr_state[i]);
@@ -712,6 +723,6 @@ int chipset_state(FILE *f, int save) {
 #define SVP(x) do { extern int state_pos32; if (!save && state_pos32) { int32_t t; if (fread(&t, 4, 1, f) != 1) ok = 0; x = t; } else SV(x); } while (0)
     int64_t pos = cdf ? ftell(cdf) : -1; int tr = cd_track;
     SVP(pos); SV(tr); SV(cd_left); SV(cd_paused); SV(cd_vol); SV(cd_vol_target); SV(cd_vol_step);
-    if (!save) { if (pos >= 0 && cd_open(tr)) fseek(cdf, pos, SEEK_SET); else { if (cdf) fclose(cdf); cdf = 0; } cdbuf_n = cdbuf_pos = 0; }
+    if (!save) { if (pos >= 0 && cd_open(tr)) fseek(cdf, pos, SEEK_SET); else { if (cdf) fclose(cdf); cdf = 0; } cdbuf_n = cdbuf_pos = 0; amus_state_loaded(tr, pos >= 0); amus_pause(cd_paused); }
     return ok;
 }

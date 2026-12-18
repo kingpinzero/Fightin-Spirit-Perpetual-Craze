@@ -37,7 +37,7 @@ static const char *const T[][2] = {
  { "Salta loghi e introduzione", "Skip logos and intro" }, { "Un tasto salta le attese sulla musica", "A button skips the waits on the music" },
  { "Caricamenti veloci (schermo blu prima dell'incontro)", "Fast loading (blue screen before the fight)" },
  /* AUDIO */
- { "Musica (CD)", "Music (CD)" }, { "Effetti e voci", "Effects and voices" }, { "Separazione stereo", "Stereo separation" }, { "Filtro audio Amiga", "Amiga audio filter" },
+ { "Musica", "Music" }, { "Effetti e voci", "Effects and voices" }, { "Separazione stereo", "Stereo separation" }, { "Filtro audio Amiga", "Amiga audio filter" },
  /* COMANDI */
  { "Il primo pad comanda", "The first pad controls" }, { "Il secondo pad comanda", "The second pad controls" },
  { "Pad CD32 (imposta \"PLY CONTROL\" su CD32 nelle opzioni del gioco)", "CD32 pad (set \"PLY CONTROL\" to CD32 in the game options)" },
@@ -118,6 +118,26 @@ static const char *const T[][2] = {
    "On Hall of Light (CD32 version): right click on the picture, \"Save image as\". The manual is the multilingual PDF of the Manuals section (AGA version, the same as the CD32 one). Click a chosen button again to clear it. They show up in the EXTRA tab of the F1 menu." },
  { "INSTALLA", "INSTALL" }, { "Gioca", "Play" }, { "Chiudi", "Close" }, { "Indietro", "Back" },
  { "Lingua del setup e del menu", "Setup and menu language" },
+ /* musiche Amiga (v1.2) */
+ { "Musiche degli incontri", "Fight music" }, { "Musica degli stage", "Stage music" }, { "Musiche Amiga", "Amiga music" },
+ { "dai tuoi dischi floppy (ADF o WHDLoad), importate con il setup", "from your floppy disks (ADF or WHDLoad), imported by the setup" },
+ { "Musiche Amiga non installate: importale dai dischi floppy con il setup", "Amiga music not installed: import it from the floppy disks with the setup" },
+ { "Musiche Amiga dei floppy (facoltativo)", "Amiga floppy music (optional)" },
+ { "un ADF dei dischi (cerco gli altri accanto) o la cartella WHDLoad", "one ADF of the disks (the others are searched next to it) or the WHDLoad folder" },
+ { "Un disco di Fightin' Spirit (ADF)", "A Fightin' Spirit disk (ADF)" }, { "Cartella dell'installazione WHDLoad", "WHDLoad install folder" },
+ { "Per avere anche le musiche della versione floppy (ECS). Su un gioco gia' installato basta questo: il pulsante diventa AGGIORNA.", "To also get the music of the floppy (ECS) version. For a game already installed this is enough: the button becomes UPDATE." },
+ { "AGGIORNA", "UPDATE" },
+ { "Non trovo i dischi di Fightin' Spirit (ADF da 880 KB, o i file di WHDLoad).", "Fightin' Spirit disks not found (880 KB ADF images, or the WHDLoad files)." },
+ { "Manca il disco 1 (contiene l'elenco dei file): mettilo nella stessa cartella.", "Disk 1 is missing (it holds the file list): put it in the same folder." },
+ { "Manca il disco 2 (motore e replay delle musiche), oppure e' una versione del floppy che non conosco.", "Disk 2 is missing (engine and music replay), or this is a floppy version I don't know." },
+ { "Mancano i dischi 3 e 4 (contengono le musiche degli stage).", "Disks 3 and 4 are missing (they hold the stage music)." },
+ { "Trovate %d musiche degli stage e la loro replay.", "Found %d stage tunes and their replay routine." },
+ { "Installato, ma senza musiche Amiga:", "Installed, but without the Amiga music:" },
+ { "Installato, con le musiche Amiga. I dati vengono dai tuoi dischi: il programma non ne contiene.", "Installed, with the Amiga music. The data comes from your disks: the program contains none." },
+ { "Aggiornato. Le musiche Amiga si scelgono nel menu F1, scheda AUDIO.", "Updated. The Amiga music is chosen in the F1 menu, AUDIO tab." },
+ { "Estraggo la replay delle musiche dal disco 2...", "Extracting the music replay from disk 2..." },
+ { "Non posso scrivere le musiche nella cartella del gioco.", "Cannot write the music into the game folder." },
+ { "Non sono riuscito a estrarre le musiche dai dischi.", "Could not extract the music from the disks." },
 };
 
 const char *tr(const char *s)

@@ -50,6 +50,10 @@ The interface (setup, F1 menu, move panels, pause box) is in **English or Italia
 - The setup starts in your system language; the button at its top right switches it, and the game language follows it unless you change it.
 - In the game: **F1 → System → Interface language** (applied at once) and **Game language** (on the next start).
 
+### Amiga music
+
+Fights can play the music of the **floppy (ECS) version** instead of the CD tracks. At step 5 of the setup pick one of **your** ADF images (the other disks are found in the same folder) or a WHDLoad install folder (experimental): the setup extracts the 12 stage tunes and the original floppy replay routine (on an existing install the button becomes *UPDATE* and no CD is needed). Switch with *F1 → Audio → Stage music*, even mid-fight. The replay runs on its own 68k context and Paula channels, so the game timing is untouched.
+
 ### Controls
 
 | | Player 1 | Player 2 | Gamepad |

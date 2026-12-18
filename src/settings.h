@@ -10,6 +10,7 @@ typedef struct {
     int mask, glow, vignette, vsync;
     int classic;      /* F2: immagine originale, senza filtri */
     int music, sound; /* volumi, % (0..150) */
+    int music_src;    /* musica degli incontri: 0 CD, 1 Amiga (floppy, se importata dal setup) */
     int stereo;       /* separazione stereo di Paula, % */
     int ledfilter;    /* filtro audio Amiga: 0 spento, 1 automatico (come il CD32) */
     int skip_intro;   /* salta loghi e introduzione fino al titolo */
