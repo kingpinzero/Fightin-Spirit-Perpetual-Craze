@@ -17,7 +17,7 @@ Il codice del gioco è stato **ricompilato staticamente in C** (68020 → C, una
 ## Funzioni
 
 - **Il gioco completo**, con la musica del CD, il pad CD32 con tutti i tasti (imposta *PLY CONTROL* su *CD32* nelle opzioni del gioco), tastiera e qualsiasi joypad XInput/SDL, in due giocatori.
-- **Menu F1 a tema** (o Back+Start sul pad): filtri video (nitido, morbido, scanline, CRT con curvatura, maschera fosfori, bagliore), proporzioni, volumi, separazione stereo di Paula e filtro audio Amiga, comandi, trucchi, 4 slot di salvataggio istantaneo, lingua del gioco.
+- **Menu F1 a tema** (o Back+Start sul pad): filtri video (nitido, morbido, scanline, CRT e CRT Trinitron con curvatura, maschera fosfori, bagliore, xBR per pixel art liscia con o senza scanline, LCD, TV composito PAL), proporzioni, volumi, separazione stereo di Paula e filtro audio Amiga, comandi, trucchi, 4 slot di salvataggio istantaneo, lingua del gioco.
 - **Pannelli delle mosse**: su uno schermo 16:9, ai lati le mosse speciali dei due lottatori (nella selezione, di quello sotto il cursore), con i ritratti presi dalla tua copia del gioco.
 - **Mosse speciali con un tasto**: grilletti e dorsali (o Q W E R / 7 8 9 0) eseguono le mosse del pannello, specchiate quando il lottatore guarda a sinistra.
 - **Widescreen sperimentale** negli incontri: ogni scenario in memoria è largo 576 pixel, lo schermo ne mostrava 320; ora se ne vedono 416.

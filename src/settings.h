@@ -5,7 +5,7 @@
 typedef struct {
     int fullscreen;   /* 0 finestra, 1 schermo intero */
     int aspect;       /* 0 4:3, 1 4:3 multipli interi, 2 adatta */
-    int filter;       /* 0 nitido, 1 morbido, 2 scanline, 3 CRT */
+    int filter;       /* 0 nitido, 1 morbido, 2 scanline, 3 CRT, 4 xBR, 5 xBR+scanline, 6 LCD, 7 composito PAL, 8 CRT Trinitron */
     int scanline, curvature;
     int mask, glow, vignette, vsync;
     int classic;      /* F2: immagine originale, senza filtri */

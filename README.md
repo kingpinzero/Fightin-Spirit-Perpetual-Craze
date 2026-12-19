@@ -17,7 +17,7 @@ The game code was **statically recompiled to C** (68020 → C, one function per 
 ## Features
 
 - **The full game** with CD music, the CD32 pad with all its buttons (set *PLY CONTROL* to *CD32* in the game options), keyboard and any XInput/SDL gamepad, two players.
-- **An F1 menu themed on the game** (or Back+Start on the pad): video filters (sharp, smooth, scanlines, CRT with curvature, phosphor mask, glow), aspect ratio, volumes, Paula stereo separation and the Amiga audio filter, controls, cheats, 4 save-state slots, the game language.
+- **An F1 menu themed on the game** (or Back+Start on the pad): video filters (sharp, smooth, scanlines, CRT and CRT Trinitron with curvature, phosphor mask, glow, xBR smooth pixel art with or without scanlines, LCD, PAL composite TV), aspect ratio, volumes, Paula stereo separation and the Amiga audio filter, controls, cheats, 4 save-state slots, the game language.
 - **Move panels**: on a 16:9 screen, both sides show the special moves of the two fighters (of the one under the cursor on the select screen), with the portraits taken from your copy of the game.
 - **One-button special moves**: triggers and shoulder buttons (or Q W E R / 7 8 9 0) play the moves of the panel, mirrored when the fighter faces left.
 - **Experimental widescreen** in the fights: each stage is 576 pixels wide in memory, the screen showed 320; you now see 416.

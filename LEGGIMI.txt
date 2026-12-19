@@ -7,7 +7,7 @@ TUA immagine CD (.cue + .bin).
 FUNZIONI
 - Gioco completo con musica CD, pad CD32 a 7 tasti (PLY CONTROL = CD32 nelle
   opzioni del gioco), tastiera e joypad.
-- Menu F1 con filtri video (scanline, CRT), opzioni audio, comandi, trucchi,
+- Menu F1 con filtri video (scanline, CRT, xBR, LCD, composito PAL), opzioni audio, comandi, trucchi,
   scheda EXTRA, salvataggi istantanei (4 slot), lingua del gioco.
 - Pannelli ai lati con le mosse speciali dei due lottatori (finestra 16:9).
 - Mosse speciali con un tasto (grilletti, dorsali, Q W E R / 7 8 9 0).
@@ -88,7 +88,8 @@ MENU F1 (impostazioni)
   Il gioco e' in pausa mentre il menu e' aperto. Le impostazioni restano in
   fs.ini accanto al programma.
   - Video: finestra/schermo intero, proporzioni, vsync, filtri Nitido/Morbido/
-    Scanline/CRT con curvatura, maschera fosfori, bagliore, vignettatura
+    Scanline/CRT/CRT Trinitron con curvatura, maschera fosfori, bagliore,
+    vignettatura; xBR (pixel art liscia, anche con scanline), LCD, TV composito PAL
   - Remaster: immagine classica, salta loghi e introduzione, un tasto salta le
     attese sulla musica CD (per esempio la schermata VS), caricamenti veloci
     (lo schermo blu prima dell'incontro dura un attimo invece di ~9 secondi)

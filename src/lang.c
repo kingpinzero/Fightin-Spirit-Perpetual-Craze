@@ -118,6 +118,7 @@ static const char *const T[][2] = {
    "On Hall of Light (CD32 version): right click on the picture, \"Save image as\". The manual is the multilingual PDF of the Manuals section (AGA version, the same as the CD32 one). Click a chosen button again to clear it. They show up in the EXTRA tab of the F1 menu." },
  { "INSTALLA", "INSTALL" }, { "Gioca", "Play" }, { "Chiudi", "Close" }, { "Indietro", "Back" },
  { "Lingua del setup e del menu", "Setup and menu language" },
+ { "xBR (pixel art liscia)", "xBR (smooth pixel art)" }, { "TV composito PAL", "PAL composite TV" },
  /* musiche Amiga (v1.2) */
  { "Musiche degli incontri", "Fight music" }, { "Musica degli stage", "Stage music" }, { "Musiche Amiga", "Amiga music" },
  { "dai tuoi dischi floppy (ADF o WHDLoad), importate con il setup", "from your floppy disks (ADF or WHDLoad), imported by the setup" },

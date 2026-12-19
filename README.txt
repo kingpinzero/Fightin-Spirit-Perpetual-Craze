@@ -7,7 +7,7 @@ YOUR CD image (.cue + .bin).
 FEATURES
 - The full game with CD music, the 7-button CD32 pad (set PLY CONTROL to CD32
   in the game options), keyboard and gamepads.
-- F1 menu with video filters (scanlines, CRT), audio options, controls,
+- F1 menu with video filters (scanlines, CRT, xBR, LCD, PAL composite), audio options, controls,
   cheats, EXTRA tab, save states (4 slots), interface and game language.
 - Side panels with the special moves of both fighters (16:9 window).
 - One-button special moves (triggers, shoulders, Q W E R / 7 8 9 0).
