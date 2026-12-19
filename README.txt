@@ -1,4 +1,4 @@
-FIGHTIN' SPIRIT CD32 - Perpetual Craze Edition, version 1.2
+FIGHTIN' SPIRIT CD32 - Perpetual Craze Edition, version 1.3
 ===========================================================
 Native Windows and Linux remaster of the Light Shock fighting game (1996).
 The program contains no game data and no game code: everything is read from
