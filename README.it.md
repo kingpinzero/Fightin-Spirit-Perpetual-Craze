@@ -8,6 +8,9 @@ Serve la tua copia del CD: né il repository né le release contengono dati o co
 
 ![Un incontro con i pannelli delle mosse](docs/fight.jpg)
 
+<p align="center"><a href="https://www.paypal.com/donate?business=9AU7V4X7P2UEN&no_recurring=0&currency_code=EUR&item_name=To+support+more+projects+and+development+costs.+Anything+helps%2C+even+a+coffee%21+Thanks+from+the+bottom+of+my+heart%21"><img src="https://www.paypalobjects.com/en_US/IT/i/btn/btn_donateCC_LG.gif" alt="Donate with PayPal"></a><br>
+<i>Ti piace? Sostieni lo sviluppo di questo e dei progetti futuri con una donazione, anche solo un caffè ☕ Grazie di cuore ❤️</i></p>
+
 ## Cos'è
 
 Fightin' Spirit è uscito nel 1996 per Amiga (ECS e AGA) e CD32. Questo progetto lo fa girare in modo nativo su PC: il codice 68020 della versione CD32 viene eseguito dal nostro runtime, con una reimplementazione delle parti di AmigaOS e dell'hardware CD32 che il gioco usa (chipset AGA, copper, blitter, Paula, audio CD, il pad CD32 a 7 tasti). Non c'è un emulatore e non serve una ROM Kickstart.
