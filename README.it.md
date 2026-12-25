@@ -121,6 +121,7 @@ Un enorme grazie ai tester **Tony Falconeri** e **Luca Panaccione**.
 * **[Gekido Collection](https://github.com/kingpinzero/Gekido-Collection)**: *Gekido: Urban Fighters* (PS1) e *Gekido Advance* (GBA), ricompilati, con launcher ed extra
 * **[TOTO: Prism Arts Rally Collection](https://github.com/kingpinzero/TOTO)**: *Rally de Africa* e *Rally de Europe* (PS1), ricompilati per Windows
 * **[KZ Release Tracker](https://github.com/kingpinzero/kz-release-tracker)**: una piccola app per Windows che segue le ultime release dei progetti che ti interessano
+* **[Dogana](https://github.com/kingpinzero/Dogana)**: una piccola app per Windows che controlla un file scaricato prima di aprirlo, con VirusTotal e i cataloghi No-Intro e Redump
 
 ## Licenze
 
