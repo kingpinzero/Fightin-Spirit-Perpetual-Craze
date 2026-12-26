@@ -126,4 +126,4 @@ Un enorme grazie ai tester **Tony Falconeri** e **Luca Panaccione**.
 ## Licenze
 
 Il codice del progetto è rilasciato con licenza MIT (vedi `LICENSE`).
-Codice di terze parti: il core 68000 [Musashi](https://github.com/kstenerud/Musashi) (MIT, Karl Stenerud; modificato) con la sua SoftFloat (John R. Hauser, licenza libera, vedi `Musashi/softfloat`), SDL2 (zlib), stb_image / stb_image_write / stb_truetype (pubblico dominio / MIT), i font Anton e Barlow Semi Condensed (SIL Open Font License, vedi `third/`).
+Codice di terze parti: il core 68000 [Musashi](https://github.com/kstenerud/Musashi) (MIT, Karl Stenerud; modificato) con la sua SoftFloat (John R. Hauser, licenza libera, vedi `Musashi/softfloat`), SDL2 (zlib), stb_image / stb_image_write / stb_truetype (pubblico dominio / MIT), i font Anton e Barlow Semi Condensed (SIL Open Font License, vedi `third/`). Le scritte del logo e del tributo partono da Bungee (David Jonathan Ross) e Knewave (Tyler Finck), entrambi SIL Open Font License; il logo lo disegna `tools/logo.py`.

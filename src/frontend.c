@@ -128,7 +128,7 @@ static uint32_t *logo; static int logo_w, logo_h;
 static void logo_path(char *p, size_t n) { snprintf(p, n, "%s/logo.png", datadir); }
 static void tribute_menu_logo(void);
 static void logo_load(void) {
-    /* il logo della remaster (tools/art.py), originale: niente grafica del gioco */
+    /* il logo della remaster (tools/logo.py), originale: niente grafica del gioco */
     extern const unsigned char art_logo[]; extern const unsigned int art_logo_size;
     int w, h, ch; unsigned char *d = stbi_load_from_memory(art_logo, (int)art_logo_size, &w, &h, &ch, 4);
     if (!d) return;

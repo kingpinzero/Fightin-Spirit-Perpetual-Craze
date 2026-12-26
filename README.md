@@ -126,4 +126,4 @@ A huge thank you to the testers **Tony Falconeri** and **Luca Panaccione**.
 ## Licenses
 
 The code of this project is released under the MIT license (see `LICENSE`).
-Third-party code: [Musashi](https://github.com/kstenerud/Musashi) 68000 core (MIT, Karl Stenerud; patched) with its SoftFloat (John R. Hauser, free license, see `Musashi/softfloat`), SDL2 (zlib), stb_image / stb_image_write / stb_truetype (public domain / MIT), the fonts Anton and Barlow Semi Condensed (SIL Open Font License, see `third/`).
+Third-party code: [Musashi](https://github.com/kstenerud/Musashi) 68000 core (MIT, Karl Stenerud; patched) with its SoftFloat (John R. Hauser, free license, see `Musashi/softfloat`), SDL2 (zlib), stb_image / stb_image_write / stb_truetype (public domain / MIT), the fonts Anton and Barlow Semi Condensed (SIL Open Font License, see `third/`). The lettering of the logo and of the tribute screen starts from Bungee (David Jonathan Ross) and Knewave (Tyler Finck), both SIL Open Font License; the logo is drawn by `tools/logo.py`.
