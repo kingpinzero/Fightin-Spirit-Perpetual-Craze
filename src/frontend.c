@@ -283,7 +283,7 @@ static void tribute_apply(uint32_t *pix, int tw) {
 static uint32_t *trib_logo;
 static void tribute_menu_logo(void) {
     if (!cfg.tribute) { menu_set_logo(logo, logo_w, logo_h); return; }
-    const int h = 138;
+    const int h = 206;
     if (!trib_logo) { trib_logo = malloc(320 * h * 4);
         for (int y = 0; y < h; y++) for (int x = 0; x < 320; x++) {
             double ex = x < 16 ? x / 16.0 : x > 303 ? (319 - x) / 16.0 : 1, ey = y > h - 16 ? (h - 1 - y) / 16.0 : 1;

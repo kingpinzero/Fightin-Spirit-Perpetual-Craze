@@ -132,6 +132,12 @@ static void tick(void)
     m68k_set_reg(M68K_REG_A6, 0xDFF000); m68k_set_reg(M68K_REG_D0, 0x40); m68k_set_reg(M68K_REG_D1, 1);
     int ok = call(BASE + 0x1352);
     for (int k = 0; ok && k < 2; k++) { uint32_t v = amus_r32(0x78); if (v > BASE && v < BASE + 0x10000) { amus_w32(0x78, SENTINEL); irq(v); } }
+    /* BM0K (stage di Lorentz) finisce con un salto alla posizione -2, ma la replay scrive solo il byte basso: +2 fa 0x100
+     * invece di 0 e il brano prosegue nel nulla (rumore, poi blocco). Se si esce dalla lista si torna all'inizio. */
+    if (ok && amus_r16(BASE + 0x1522) == 0x5456) {
+        uint32_t list = amus_r32(BASE + 0x16FE); unsigned pos = amus_r16(BASE + 0x1702), len = amus_r16(list - 4);
+        if (len && pos >= len) { pos &= 0xFF; amus_w16(BASE + 0x1702, pos < len ? pos : 0); }
+    }
     leave();
     if (!ok) stop();
 }

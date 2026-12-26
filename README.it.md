@@ -24,7 +24,7 @@ Il codice del gioco è stato **ricompilato staticamente in C** (68020 → C, una
 - **Pannelli delle mosse**: su uno schermo 16:9, ai lati le mosse speciali dei due lottatori (nella selezione, di quello sotto il cursore), con i ritratti presi dalla tua copia del gioco.
 - **Mosse speciali con un tasto**: grilletti e dorsali (o Q W E R / 7 8 9 0) eseguono le mosse del pannello, specchiate quando il lottatore guarda a sinistra.
 - **Widescreen sperimentale** negli incontri: ogni scenario in memoria è largo 576 pixel, lo schermo ne mostrava 320; ora se ne vedono 416.
-- **Tributo Perpetual Craze**: il titolo può mostrare il logo del nome provvisorio del gioco, *Perpetual Craze*, ricostruito in pixel art dall'unica foto conosciuta (anche con *SUPER*, come fa l'originale).
+- **Tributo Perpetual Craze**: una schermata del titolo facoltativa, in omaggio al nome provvisorio del gioco, *Perpetual Craze*. È pixel art originale fatta per questo progetto (320x256, 32 colori, disegnata da `tools/tribute.py`) e del vecchio titolo prende solo il nome.
 - **Comodità**: salto di loghi e introduzione, caricamenti veloci, un tasto salta le attese sulla musica CD, **riquadro della pausa** (l'originale si ferma senza mostrare nulla, e un tasto abbandona l'incontro!).
 - **Trucchi** dal menu: *Super Fightin' Spirit* (Jenshi Yamamoto e Shiro Asuka; evita anche il blocco della versione CD), *Super Deformed Power*, *JUDGE*.
 - **Scheda EXTRA**: copertina fronte e retro, disco e manuale, che il setup può copiare per te.
@@ -106,7 +106,7 @@ make recomp                                              # oppure: make recomp-w
 
 - **Fightin' Spirit**: Light Shock Software, 1996. Codice Dario Merola, grafica Giacinto Platania, musica Davide Busetta e Marcus Cotterell. Il gioco, il nome e la grafica appartengono ai rispettivi proprietari; il progetto non è affiliato con loro.
 - Remaster: **kingpinzero**, con Claude (Anthropic).
-- La foto di *Perpetual Craze* viene dall'intervista a Massimiliano Calamai su [Retrogaming Planet](https://www.retrogamingplanet.it/amarcord-come-nacque-fightin-spirit-per-amiga/).
+- Del nome provvisorio *Perpetual Craze* racconta Massimiliano Calamai nell'intervista su [Retrogaming Planet](https://www.retrogamingplanet.it/amarcord-come-nacque-fightin-spirit-per-amiga/).
 - Scansioni e informazioni: [Hall of Light](https://amiga.abime.net/games/view/fightin-spirit).
 - Il filtro CRT e la struttura del menu vengono dal nostro [Pray for Death: Dead Again](https://github.com/kingpinzero/DEADAGAIN).
 
